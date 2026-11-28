@@ -1,26 +1,340 @@
 @import "tailwindcss";
-
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+@import "@heroui/styles";
 
 @theme inline {
   --color-background: var(--background);
+  --color-background-secondary: var(--background-secondary);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-surface: var(--surface);
+  --color-surface-secondary: var(--surface-secondary);
+  --color-surface-tertiary: var(--surface-tertiary);
+  --color-border: var(--border);
+  --color-separator: var(--separator);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent-soft: var(--accent-soft);
+  --color-success: var(--success);
+  --color-success-soft: var(--success-soft);
+  --color-warning: var(--warning);
+  --color-warning-soft: var(--warning-soft);
+  --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
+  --color-brand: #5610a5;
+  --color-brand-light: #f1e8fa;
+  --font-sans: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-instrument-serif), Georgia, "Times New Roman", serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+:root,
+.light,
+[data-theme="light"] {
+  --background: #faf9fc;
+  --background-secondary: #f5f1fa;
+  --foreground: #202027;
+  --surface: #ffffff;
+  --surface-secondary: #f6f2fb;
+  --surface-tertiary: #ede7f5;
+  --muted: #71717a;
+  --border: #e4dfea;
+  --separator: #ece7f2;
+  --accent: #5610a5;
+  --accent-hover: #461087;
+  --accent-foreground: #ffffff;
+  --accent-soft: #f1e8fa;
+  --accent-soft-foreground: #461087;
+  --default: #f1edf7;
+  --default-foreground: #202027;
+  --field-background: #ffffff;
+  --field-foreground: #202027;
+  --field-placeholder: #8b8792;
+  --field-border: #e4dfea;
+  --field-border-hover: #d7cfe1;
+  --field-border-focus: #5610a5;
+  --focus: #5610a5;
+  --link: #5610a5;
+  --success: #16a34a;
+  --success-foreground: #ffffff;
+  --success-soft: #dcfce7;
+  --success-soft-foreground: #166534;
+  --warning: #d97706;
+  --warning-foreground: #ffffff;
+  --warning-soft: #fef3c7;
+  --warning-soft-foreground: #92400e;
+  --danger: #dc2626;
+  --danger-foreground: #ffffff;
+  --danger-soft: #fee2e2;
+  --danger-soft-foreground: #991b1b;
+  --radius: 0.6rem;
+  --surface-shadow:
+    0 1px 2px rgb(32 16 48 / 0.04), 0 4px 14px rgb(32 16 48 / 0.035);
+  --overlay-shadow:
+    0 8px 28px rgb(32 16 48 / 0.1), 0 2px 8px rgb(32 16 48 / 0.06);
+  --field-shadow: 0 1px 2px rgb(32 16 48 / 0.04);
+  --scrollbar-thumb: rgb(86 16 165 / 0.18);
+}
+
+.dark,
+[data-theme="dark"] {
+  --background: #121016;
+  --background-secondary: #17141d;
+  --foreground: #f7f4fb;
+  --surface: #1a1721;
+  --surface-secondary: #221d2b;
+  --surface-tertiary: #2b2436;
+  --muted: #a8a1b4;
+  --border: #332c3f;
+  --separator: #2a2435;
+  --accent: #9b6be8;
+  --accent-hover: #af87ef;
+  --accent-foreground: #171020;
+  --accent-soft: #2d2140;
+  --accent-soft-foreground: #d7c4f8;
+  --default: #2a2435;
+  --default-foreground: #f7f4fb;
+  --field-background: #201c28;
+  --field-foreground: #f7f4fb;
+  --field-placeholder: #8f879c;
+  --field-border: #3a3247;
+  --field-border-hover: #4a405b;
+  --field-border-focus: #9b6be8;
+  --focus: #b18cf0;
+  --link: #c3a6f8;
+  --success: #22c55e;
+  --success-foreground: #0d2015;
+  --success-soft: #173424;
+  --success-soft-foreground: #86efac;
+  --warning: #f59e0b;
+  --warning-foreground: #241a07;
+  --warning-soft: #38280d;
+  --warning-soft-foreground: #fcd34d;
+  --danger: #ef6464;
+  --danger-foreground: #260d0d;
+  --danger-soft: #3a1c1f;
+  --danger-soft-foreground: #fca5a5;
+  --scrollbar-thumb: rgb(199 168 247 / 0.2);
+}
+
+* {
+  border-color: var(--border);
+}
+
+html {
+  background: var(--background);
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
+  background:
+    radial-gradient(circle at 100% 0%, rgb(86 16 165 / 0.035), transparent 34rem),
+    var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+  font-feature-settings: "cv11", "ss01";
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+.dark body {
+  background:
+    radial-gradient(circle at 100% 0%, rgb(155 107 232 / 0.06), transparent 34rem),
+    var(--background);
+}
+
+::selection {
+  background: rgb(86 16 165 / 0.16);
+}
+
+.dark ::selection {
+  background: rgb(155 107 232 / 0.28);
+}
+
+*:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--scrollbar-thumb);
+  border: 3px solid transparent;
+  border-radius: 999px;
+  background-clip: padding-box;
+}
+
+.font-display {
+  font-family: var(--font-display), Georgia, "Times New Roman", serif;
+  font-weight: 400;
+  letter-spacing: -0.025em;
+}
+
+.paper-grid {
+  background-image:
+    linear-gradient(var(--separator) 1px, transparent 1px),
+    linear-gradient(90deg, var(--separator) 1px, transparent 1px);
+  background-size: 32px 32px;
+  mask-image: linear-gradient(to bottom right, black, transparent 75%);
+}
+
+/* Tiptap workspace */
+.grammar-editor .ProseMirror {
+  min-height: 340px;
+  padding: 1.5rem;
+  outline: none;
+  font-size: 0.975rem;
+  line-height: 1.8;
+}
+
+.grammar-editor .ProseMirror p.is-editor-empty:first-child::before {
+  color: var(--muted);
+  content: attr(data-placeholder);
+  float: left;
+  height: 0;
+  pointer-events: none;
+}
+
+.grammar-prose {
+  color: var(--foreground);
+  font-size: 0.975rem;
+  line-height: 1.8;
+}
+
+.grammar-prose > * + * {
+  margin-top: 0.9rem;
+}
+
+.grammar-prose h1,
+.grammar-prose h2,
+.grammar-prose h3 {
+  line-height: 1.3;
+  font-weight: 700;
+  color: var(--foreground);
+  letter-spacing: -0.02em;
+}
+
+.grammar-prose h1 {
+  font-size: 1.65rem;
+  margin-top: 1.5rem;
+}
+
+.grammar-prose h2 {
+  font-size: 1.3rem;
+  margin-top: 1.25rem;
+}
+
+.grammar-prose h3 {
+  font-size: 1.1rem;
+  margin-top: 1rem;
+}
+
+.grammar-prose ul,
+.grammar-editor .ProseMirror ul {
+  list-style: disc;
+  padding-left: 1.4rem;
+}
+
+.grammar-prose ol,
+.grammar-editor .ProseMirror ol {
+  list-style: decimal;
+  padding-left: 1.4rem;
+}
+
+.grammar-prose blockquote,
+.grammar-editor .ProseMirror blockquote {
+  border-left: 3px solid var(--accent);
+  color: var(--muted);
+  background: var(--accent-soft);
+  margin-block: 1rem;
+  padding: 0.7rem 1rem;
+  border-radius: 0 0.5rem 0.5rem 0;
+}
+
+.grammar-prose a,
+.grammar-editor .ProseMirror a {
+  color: var(--link);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.grammar-prose table,
+.grammar-editor .ProseMirror table {
+  border-collapse: collapse;
+  table-layout: fixed;
+  width: 100%;
+  margin-block: 1rem;
+  overflow: hidden;
+  border-radius: 0.5rem;
+}
+
+.grammar-prose th,
+.grammar-prose td,
+.grammar-editor .ProseMirror th,
+.grammar-editor .ProseMirror td {
+  border: 1px solid var(--border);
+  padding: 0.55rem 0.65rem;
+  vertical-align: top;
+  position: relative;
+}
+
+.grammar-prose th,
+.grammar-editor .ProseMirror th {
+  background: var(--surface-secondary);
+  font-weight: 600;
+  text-align: left;
+}
+
+.grammar-editor .ProseMirror p.is-empty::before {
+  color: var(--muted);
+  content: attr(data-placeholder);
+  float: left;
+  height: 0;
+  pointer-events: none;
+}
+
+.grammar-editor .ProseMirror .selectedCell::after {
+  background: rgb(86 16 165 / 0.12);
+  content: "";
+  inset: 0;
+  pointer-events: none;
+  position: absolute;
+}
+
+/* Small helper for soft separators without a proliferation of utility classes */
+.hairline {
+  border-color: var(--separator);
+}
+
+.surface-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: var(--surface-shadow);
+}
+
+.hero-grid-lines {
+  background-image: radial-gradient(
+    circle at 1px 1px,
+    rgb(86 16 165 / 0.13) 1px,
+    transparent 0
+  );
+  background-size: 22px 22px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }

@@ -1,0 +1,178 @@
+PERSONAL ENGLISH LEARNING WORKSPACE - MASTER TASK TRACKER
+==========================================================
+Status: COMPLETE (local development verification)
+Started: 2026-11-28
+Completed: 2026-11-29
+
+PHASE 1 - PROJECT ANALYSIS AND FOUNDATION
+[x] Inspect project directory and record existing state
+[x] Scaffold Next.js + TypeScript + App Router project
+[x] Install and configure Tailwind CSS v4
+[x] Install and configure HeroUI v3
+[x] Configure brand design tokens, light mode and dark mode
+[x] Install dependencies (MongoDB, auth, forms, editor, grid, charts, import/export)
+[x] Configure environment variables and .env.example
+[x] Create reusable MongoDB connection utility
+[x] Create API response, error and validation helpers
+[x] Create base workspace and auth layouts
+[x] Create README.md and docs placeholder
+[x] Verify foundation builds
+
+PHASE 2 - AUTHENTICATION
+[x] Create User and UserPreference models
+[x] Create secure password hashing helpers
+[x] Create signed session cookie helpers
+[x] Create registration API
+[x] Create login API
+[x] Create logout API
+[x] Create session API
+[x] Create forgot/reset password architecture
+[x] Create registration page
+[x] Create login page
+[x] Create forgot password page
+[x] Create reset password page
+[x] Add route protection for workspace
+[x] Add server-side role authorization for admin
+[x] Add auth rate limiting
+[x] Add default collections and preferences on registration
+[x] Verify registration, login, logout and protected routes
+[x] Create seed script for demo admin/user content
+
+PHASE 3 - WORKSPACE SHELL AND DASHBOARD
+[x] Build desktop sidebar
+[x] Build responsive tablet/mobile navigation
+[x] Build user menu, theme switcher and quick actions
+[x] Build reusable page header, stat card, empty state, skeleton and error components
+[x] Build dashboard statistics API from real data
+[x] Build dashboard welcome header
+[x] Build dashboard statistic cards
+[x] Build dashboard quick actions
+[x] Build dashboard recent activity
+[x] Build dashboard continue learning
+[x] Verify dashboard with real records
+
+PHASE 4 - PERSONAL VOCABULARY
+[x] Create VocabularyWord model and indexes
+[x] Create vocabulary validation schemas
+[x] Create vocabulary service layer
+[x] Create vocabulary list API with search, sort, filter, pagination
+[x] Create vocabulary CRUD APIs
+[x] Create bulk vocabulary API
+[x] Build Quick Add vocabulary modal/form
+[x] Build All Words list with responsive mobile cards
+[x] Build AG Grid spreadsheet view
+[x] Implement inline editing and autosave
+[x] Implement add/delete row, selection, bulk delete
+[x] Implement bulk collection assignment
+[x] Implement search, filter, sort, pagination and column visibility
+[x] Implement duplicate suggestions without blocking saves
+[x] Implement CSV/XLSX import wizard with mapping and row errors
+[x] Implement CSV/XLSX export
+[x] Create import history model and UI
+[x] Verify vocabulary features
+
+PHASE 5 - GRAMMAR NOTEBOOK
+[x] Create GrammarCategory and GrammarNote models
+[x] Create grammar validation and APIs
+[x] Build grammar notes list
+[x] Build Tiptap editor with toolbar
+[x] Build create and edit grammar note pages
+[x] Implement autosave and JSON persistence
+[x] Implement category management
+[x] Implement search, tags and filtering
+[x] Implement safe read-only rendering
+[x] Verify grammar features
+
+PHASE 6 - COLLECTIONS
+[x] Create Collection and CollectionItem models
+[x] Create collections APIs
+[x] Create collection item add/remove APIs
+[x] Build collections overview
+[x] Build collection detail page
+[x] Implement create/edit/delete collection
+[x] Implement add/remove vocabulary and grammar items
+[x] Implement sorting and search
+[x] Enforce collection ownership
+[x] Verify collections
+
+PHASE 7 - ADMIN CONTENT AND EXPLORE
+[x] Create LearningContent, LearningContentItem and SavedContent models
+[x] Create admin authorization helper
+[x] Create admin dashboard API and page
+[x] Create admin vocabulary set management
+[x] Create admin grammar content management
+[x] Create admin category and user management
+[x] Create admin reports
+[x] Build publish/unpublish workflow
+[x] Build Explore listing and filters
+[x] Build content detail page
+[x] Implement save-to-library
+[x] Implement copy-to-personal-library
+[x] Seed published learning content
+[x] Verify admin and explore flows
+
+PHASE 8 - REVISION SYSTEM
+[x] Create ReviewSchedule and ReviewRecord models
+[x] Implement SM-2-inspired scheduler
+[x] Create due words API
+[x] Create review submit API
+[x] Create revision history API
+[x] Build due words page
+[x] Build flashcard review flow
+[x] Build recall rating actions
+[x] Build revision history and accuracy statistics
+[x] Ensure deleted vocabulary is unscheduled
+[x] Verify revision logic and flow
+
+PHASE 9 - PROGRESS AND SETTINGS
+[x] Create progress aggregation API
+[x] Build progress dashboard with real metrics
+[x] Build weekly activity chart
+[x] Build learning streak and accuracy metrics
+[x] Build profile settings
+[x] Build preference settings
+[x] Build account password change
+[x] Build account deletion with cleanup
+[x] Build daily revision goal preference integration
+[x] Verify progress and settings
+
+PHASE 10 - QA AND PRODUCTION READINESS
+[x] Add unit tests for validators and scheduler
+[x] Add API/functional smoke tests
+[x] Test cross-user data isolation
+[x] Test admin authorization
+[x] Test responsive workspace navigation
+[x] Review security controls
+[x] Review database indexes
+[x] Review error handling
+[x] Run lint
+[x] Run TypeScript check
+[x] Run production build
+[x] Complete README.md
+[x] Complete docs/architecture.md
+[x] Complete docs/database-schema.md
+[x] Complete docs/api.md
+[x] Complete docs/deployment.md
+[x] Final todo.txt update and completion report
+
+VERIFICATION RECORD
+-------------------
+- `npx tsc --noEmit` passes.
+- `npm test` passes: 29 tests across 4 files.
+- `npm run lint` exits 0 errors (30 `react-hooks/set-state-in-effect` warnings from standard client REST loading).
+- `npm run build` succeeds; 59 routes generated.
+- `npm run test:e2e` passes: 4 Playwright browser tests.
+- Manual API smoke matrix passed for authentication, duplicate registration, account deletion, vocabulary CRUD, import parse/confirm/history, CSV export, grammar CRUD, collections add/reorder/delete, Explore save/copy, revision submit/history, preferences, admin publishing, self-demotion protection, admin/learner authorization, and cross-user 404s.
+- Demo database reseeded after verification: 2 users, 6 published content sets, 40 published vocabulary items, and a clean demo learner library.
+- Real bugs found and fixed during verification: missing GrammarCategory model registration, Next.js unstable-date prerender, duplicate MongoDB index warnings, unsafe avatar URLs, unsafe Tiptap link protocols, and invalid nested-button HTML in dropdown triggers.
+
+NOTES / KNOWN ISSUES
+--------------------
+- MongoDB deployment credentials are supplied through MONGODB_URI; no real secrets are stored in the repository.
+- Email delivery for forgot-password is architecture-ready but intentionally does not require an external mail provider in local development. A provider must be connected before relying on self-service resets in production.
+- Forgot-password exposes the reset token only when NODE_ENV is not production and AUTH_DEV_RESET_TOKEN=true.
+- Rate limiting is in-process and suitable for a single instance; use a shared store for multi-instance deployments.
+- Admin accounts cannot self-delete, and the last active admin cannot be demoted or disabled.
+- `npm audit` reports 2 moderate vulnerabilities from `exceljs -> uuid < 11.1.1`; the suggested forced fix downgrades ExcelJS and was not applied.
+- The Playwright suite adds and deletes a temporary word and completes one real review. Reseed if a pristine demo learner history is required.
+- Next.js cache components and partial prefetching are deliberately disabled because the workspace is cookie/session-authenticated.
