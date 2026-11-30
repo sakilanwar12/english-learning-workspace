@@ -376,7 +376,7 @@ export function ImportWizard({
               {previewColumns.length} mapped fields
             </Chip>
           </div>
-          <div className="overflow-x-auto rounded-xl border border-border">
+          <div className="overflow-x-auto rounded-xl">
             <table className="w-full min-w-[520px] border-collapse text-left">
               <thead className="bg-surface-secondary">
                 <tr>
@@ -442,7 +442,7 @@ export function ImportWizard({
             ].map(([label, value]) => (
               <div
                 key={label}
-                className="rounded-xl border border-border bg-surface-secondary/40 p-3 text-center"
+                className="rounded-xl bg-surface-secondary/40 p-3 text-center"
               >
                 <p className="text-xl font-semibold text-foreground">{value}</p>
                 <p className="mt-0.5 text-[10px] uppercase tracking-wider text-muted">

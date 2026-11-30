@@ -65,9 +65,9 @@ const tooltipStyle = {
 };
 
 const DIFFICULTY_COLORS: Record<string, string> = {
-  beginner: "#16A34A",
+  beginner: "#15803D",
   intermediate: "#5610A5",
-  advanced: "#D97706",
+  advanced: "#B45309",
 };
 
 export default function AdminReportsPage() {
@@ -231,14 +231,14 @@ export default function AdminReportsPage() {
                   dataKey="grammar"
                   name="Grammar"
                   stackId="activity"
-                  fill="#16A34A"
+                  fill="#15803D"
                   maxBarSize={24}
                 />
                 <Line
                   type="monotone"
                   dataKey="reviews"
                   name="Reviews"
-                  stroke="#D97706"
+                  stroke="#B45309"
                   strokeWidth={2}
                   dot={false}
                 />
@@ -251,7 +251,7 @@ export default function AdminReportsPage() {
           <h2 className="text-sm font-semibold text-foreground">
             Content publishing
           </h2>
-          <div className="mt-4 flex items-center justify-between rounded-xl border border-border px-3 py-2.5">
+          <div className="mt-4 flex items-center justify-between rounded-xl px-3 py-2.5">
             <div>
               <p className="text-[10px] text-muted">Published</p>
               <p className="mt-0.5 text-lg font-semibold text-foreground">
@@ -343,7 +343,7 @@ export default function AdminReportsPage() {
                   <Bar
                     dataKey="total"
                     name="Total"
-                    fill="var(--accent-light, #E6D5F5)"
+                    fill="var(--accent-light, #c9aeea)"
                     radius={[0, 3, 3, 0]}
                     maxBarSize={14}
                   />

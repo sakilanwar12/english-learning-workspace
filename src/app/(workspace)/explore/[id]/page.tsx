@@ -265,7 +265,7 @@ export default function ContentDetailPage() {
         <InlineError message="This grammar guide has no content yet." />
       )}
 
-      <div className="mt-6 flex flex-col items-start justify-between gap-3 rounded-2xl border border-border bg-surface p-4 sm:flex-row sm:items-center">
+      <div className="mt-6 flex flex-col items-start justify-between gap-3 rounded-2xl bg-surface p-4 sm:flex-row sm:items-center">
         <Button onPress={copyToLibrary} isDisabled={copying || copied} size="sm">
           <Copy className="size-3.5" />
           {copied ? "Copied to your library" : "Copy to my library"}

@@ -82,9 +82,10 @@ export function VocabularyForm({
     },
   });
 
-  const watchedWord = useWatch({ control, name: "word" }) ?? "";
-  const collectionId = useWatch({ control, name: "collectionId" }) ?? "";
-  const partOfSpeech = useWatch({ control, name: "partOfSpeech" }) ?? "";
+  const watched = useWatch({ control });
+  const watchedWord = watched.word ?? "";
+  const collectionId = watched.collectionId ?? "";
+  const partOfSpeech = watched.partOfSpeech ?? "";
 
   useEffect(() => {
     if (!open) return;
@@ -283,19 +284,19 @@ export function VocabularyForm({
               className="w-full"
             >
               <Label>Word</Label>
-              <Input
-                placeholder="e.g. serendipity"
-                autoFocus
-                autoComplete="off"
-                {...register("word")}
-              />
+                <Input
+                  value={watched.word ?? ""}
+                  autoFocus
+                  autoComplete="off"
+                  {...register("word")}
+                />
               {errors.word && <FieldError>{errors.word.message}</FieldError>}
             </TextField>
 
             <TextField name="pronunciation" className="w-full">
               <Label>Pronunciation</Label>
               <Input
-                placeholder="/ˌser.ənˈdɪp.ə.ti/"
+                value={watched.pronunciation ?? ""}
                 autoComplete="off"
                 {...register("pronunciation")}
               />
@@ -305,7 +306,7 @@ export function VocabularyForm({
           <TextField name="meaning" className="w-full">
             <Label>Meaning</Label>
             <TextArea
-              placeholder="What does this word mean?"
+              value={watched.meaning ?? ""}
               rows={2}
               {...register("meaning")}
             />
@@ -385,14 +386,14 @@ export function VocabularyForm({
                 <TextField name="synonyms" className="w-full">
                   <Label>Synonyms</Label>
                   <Input
-                    placeholder="Separate with commas"
+                    value={watched.synonyms ?? ""}
                     {...register("synonyms")}
                   />
                 </TextField>
                 <TextField name="antonyms" className="w-full">
                   <Label>Antonyms</Label>
                   <Input
-                    placeholder="Separate with commas"
+                    value={watched.antonyms ?? ""}
                     {...register("antonyms")}
                   />
                 </TextField>
@@ -400,26 +401,26 @@ export function VocabularyForm({
 
               <TextField name="examples" className="w-full">
                 <Label>Example sentences</Label>
-                <TextArea
-                  placeholder={"One sentence per line\nShe found the answer by serendipity."}
-                  rows={3}
-                  {...register("examples")}
-                />
+              <TextArea
+                value={watched.examples ?? ""}
+                rows={3}
+                {...register("examples")}
+              />
               </TextField>
 
               <TextField name="personalNote" className="w-full">
                 <Label>Personal note</Label>
-                <TextArea
-                  placeholder="Your own memory hook, context, or observation"
-                  rows={2}
-                  {...register("personalNote")}
-                />
+              <TextArea
+                value={watched.personalNote ?? ""}
+                rows={2}
+                {...register("personalNote")}
+              />
               </TextField>
 
               <TextField name="tags" className="w-full">
                 <Label>Tags</Label>
                 <Input
-                  placeholder="newspaper, ielts, difficult"
+                  value={watched.tags ?? ""}
                   {...register("tags")}
                 />
               </TextField>

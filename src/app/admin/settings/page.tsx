@@ -161,7 +161,7 @@ function ConfigRow({
   value: string;
 }) {
   return (
-    <div className="rounded-xl border border-border px-3 py-2.5">
+    <div className="rounded-xl px-3 py-2.5">
       <dt className="flex items-center gap-1.5 text-[9px] font-bold uppercase tracking-wider text-muted">
         {icon} {label}
       </dt>

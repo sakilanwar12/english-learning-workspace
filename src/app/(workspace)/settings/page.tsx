@@ -526,7 +526,7 @@ function AccountPanel() {
           This cannot be undone.
         </p>
         {user.role === "admin" ? (
-          <p className="mt-3 rounded-lg border border-border bg-surface px-3 py-2 text-[10px] text-muted">
+          <p className="mt-3 rounded-lg bg-surface px-3 py-2 text-[10px] text-muted">
             Admin accounts cannot self-delete. Ask another administrator to
             transfer or remove this account.
           </p>

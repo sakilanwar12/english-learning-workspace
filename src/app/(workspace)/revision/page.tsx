@@ -485,7 +485,7 @@ function SessionComplete({
         {ratingMeta.map((rating) => (
           <div
             key={rating.value}
-            className="rounded-xl border border-border bg-surface-secondary/30 p-3"
+            className="rounded-xl bg-surface-secondary/30 p-3"
           >
             <p className="text-lg font-semibold text-foreground">
               {ratings[rating.value]}

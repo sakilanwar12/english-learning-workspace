@@ -218,7 +218,7 @@ export default function DashboardPage() {
                       href={`/grammar/${note._id}`}
                       className="flex items-center gap-3 rounded-lg px-2.5 py-3 transition-colors hover:bg-surface-secondary/50"
                     >
-                      <span className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-[#E7F4EC] text-[#167A55]">
+                      <span className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-[#bbf7d0] text-[#14532d]">
                         <NotebookPen className="size-4" />
                       </span>
                       <div className="min-w-0 flex-1">
@@ -258,7 +258,7 @@ export default function DashboardPage() {
                       href={`/explore/${content._id}`}
                       className="flex items-center gap-3 rounded-lg px-2.5 py-3 transition-colors hover:bg-surface-secondary/50"
                     >
-                      <span className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-[#FEF3C7] text-[#92400E]">
+                      <span className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-[#fde68a] text-[#78350f]">
                         <Bookmark className="size-4" />
                       </span>
                       <div className="min-w-0 flex-1">
@@ -305,7 +305,7 @@ export default function DashboardPage() {
                 </span>
               </div>
               <Button
-                className="mt-4 bg-white text-[#3b1758] hover:bg-[#f0e9fa]"
+                className="mt-4 bg-[#e2d0f6] text-[#3b1758] hover:bg-[#c9aeea]"
                 size="sm"
                 onPress={() =>
                   due
@@ -409,7 +409,7 @@ export default function DashboardPage() {
                 <Link
                   key={content._id}
                   href={`/explore/${content._id}`}
-                  className="group rounded-xl border border-border bg-surface-secondary/25 p-3.5 transition-colors hover:border-accent/25 hover:bg-accent-soft/25"
+                  className="group rounded-xl bg-surface-secondary/25 p-3.5 transition-colors hover:bg-accent-soft/25"
                 >
                   <span className="flex size-8 items-center justify-center rounded-lg bg-surface text-accent shadow-sm">
                     {content.contentType === "vocabulary" ? (

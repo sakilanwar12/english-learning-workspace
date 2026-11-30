@@ -122,7 +122,7 @@ export default function ExplorePage() {
         }
       />
 
-      <div className="mb-4 space-y-3 rounded-2xl border border-border bg-surface p-3">
+      <div className="mb-4 space-y-3 rounded-2xl bg-surface p-3">
         <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
           <div className="inline-flex w-fit rounded-lg border border-border bg-surface-secondary/50 p-0.5">
             {[
@@ -240,7 +240,7 @@ export default function ExplorePage() {
                     className={`flex size-9 items-center justify-center rounded-xl ${
                       content.contentType === "vocabulary"
                         ? "bg-accent-soft text-accent"
-                        : "bg-[#E7F4EC] text-[#167A55]"
+                        : "bg-[#bbf7d0] text-[#14532d]"
                     }`}
                   >
                     {content.contentType === "vocabulary" ? (

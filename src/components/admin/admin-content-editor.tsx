@@ -426,7 +426,7 @@ export function AdminContentEditor({ contentType }: { contentType: ContentType }
                 </div>
               )}
 
-              <div className="mt-3 overflow-x-auto rounded-xl border border-border">
+              <div className="mt-3 overflow-x-auto rounded-xl">
                 <table className="w-full min-w-[980px] border-collapse text-[10px]">
                   <thead>
                     <tr className="bg-surface-secondary/50 text-left text-[8px] font-bold uppercase tracking-wider text-muted">
@@ -644,7 +644,7 @@ export function AdminContentEditor({ contentType }: { contentType: ContentType }
             </div>
           </section>
 
-          <section className="rounded-xl border border-border bg-surface-secondary/40 p-4">
+          <section className="rounded-xl bg-surface-secondary/40 p-4">
             <h2 className="text-xs font-semibold text-foreground">
               Content summary
             </h2>

@@ -71,7 +71,7 @@ export function ImportHistory({
           {jobs.map((job) => (
             <div
               key={job._id}
-              className="rounded-xl border border-border bg-surface-secondary/30 p-3.5"
+              className="rounded-xl bg-surface-secondary/30 p-3.5"
             >
               <div className="flex items-start justify-between gap-3">
                 <div className="min-w-0">

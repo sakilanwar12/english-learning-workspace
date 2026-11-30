@@ -193,7 +193,7 @@ export function AddItemsModal({
               {visibleWords.map((word) => (
                 <div
                   key={word._id}
-                  className="flex items-center gap-3 rounded-xl border border-border px-3 py-2.5"
+                  className="flex items-center gap-3 rounded-xl px-3 py-2.5"
                 >
                   <span className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-accent-soft font-display text-sm text-accent">
                     {word.word[0]?.toUpperCase()}
@@ -239,7 +239,7 @@ export function AddItemsModal({
             {visibleNotes.map((note) => (
               <div
                 key={note._id}
-                className="flex items-center gap-3 rounded-xl border border-border px-3 py-2.5"
+                className="flex items-center gap-3 rounded-xl px-3 py-2.5"
               >
                 <span className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-accent-soft text-accent">
                   <NotebookPen className="size-4" />

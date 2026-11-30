@@ -113,7 +113,7 @@ export function RichTextEditor({
   return (
     <div
       className={cn(
-        "grammar-editor overflow-hidden rounded-xl border border-border bg-surface",
+        "grammar-editor overflow-hidden rounded-xl bg-surface",
         className,
       )}
     >

@@ -22,55 +22,65 @@
   --color-danger: var(--danger);
   --color-danger-soft: var(--danger-soft);
   --color-brand: #5610a5;
-  --color-brand-light: #f1e8fa;
+  --color-brand-light: #e2d0f6;
+  --color-accent-light: var(--accent-light);
+  --radius-sm: 0.2rem;
+  --radius-md: 0.25rem;
+  --radius-lg: 0.35rem;
+  --radius-xl: 0.45rem;
+  --radius-2xl: 0.55rem;
+  --radius-3xl: 0.75rem;
+  --radius-4xl: 1rem;
   --font-sans: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
   --font-display: var(--font-instrument-serif), Georgia, "Times New Roman", serif;
 }
 
 :root {
-  --background: #faf9fc;
-  --background-secondary: #f5f1fa;
-  --foreground: #202027;
+  --background: #f2f4f7;
+  --background-secondary: #e7ebf0;
+  --foreground: #1b2230;
   --surface: #ffffff;
-  --surface-secondary: #f6f2fb;
-  --surface-tertiary: #ede7f5;
-  --muted: #71717a;
-  --border: #e4dfea;
-  --separator: #ece7f2;
+  --surface-secondary: #eef1f5;
+  --surface-tertiary: #e3e8ef;
+  --muted: #5c6675;
+  --border: #d6dde6;
+  --separator: #e3e8ee;
   --accent: #5610a5;
-  --accent-hover: #461087;
+  --accent-hover: #400982;
   --accent-foreground: #ffffff;
-  --accent-soft: #f1e8fa;
-  --accent-soft-foreground: #461087;
-  --default: #f1edf7;
-  --default-foreground: #202027;
+  --accent-soft: #dcc4f2;
+  --accent-light: #c9aeea;
+  --accent-soft-foreground: #400982;
+  --default: #e7ebf0;
+  --default-foreground: #1b2230;
   --field-background: #ffffff;
-  --field-foreground: #202027;
-  --field-placeholder: #8b8792;
-  --field-border: #e4dfea;
-  --field-border-hover: #d7cfe1;
+  --field-foreground: #1b2230;
+  --field-placeholder: #6b7482;
+  --border-width-field: 1px;
+  --field-border: #c7d0dc;
+  --field-border-hover: #a9b6c7;
   --field-border-focus: #5610a5;
   --focus: #5610a5;
-  --link: #5610a5;
-  --success: #16a34a;
+  --link: #490d90;
+  --success: #15803d;
   --success-foreground: #ffffff;
-  --success-soft: #dcfce7;
-  --success-soft-foreground: #166534;
-  --warning: #d97706;
+  --success-soft: #bbf7d0;
+  --success-soft-foreground: #14532d;
+  --warning: #b45309;
   --warning-foreground: #ffffff;
-  --warning-soft: #fef3c7;
-  --warning-soft-foreground: #92400e;
-  --danger: #dc2626;
+  --warning-soft: #fde68a;
+  --warning-soft-foreground: #78350f;
+  --danger: #b91c1c;
   --danger-foreground: #ffffff;
-  --danger-soft: #fee2e2;
-  --danger-soft-foreground: #991b1b;
-  --radius: 0.6rem;
+  --danger-soft: #fecaca;
+  --danger-soft-foreground: #7f1d1d;
+  --radius: 0.35rem;
   --surface-shadow:
-    0 1px 2px rgb(32 16 48 / 0.04), 0 4px 14px rgb(32 16 48 / 0.035);
+    0 1px 2px rgb(27 34 48 / 0.05), 0 4px 14px rgb(27 34 48 / 0.045);
   --overlay-shadow:
-    0 8px 28px rgb(32 16 48 / 0.1), 0 2px 8px rgb(32 16 48 / 0.06);
-  --field-shadow: 0 1px 2px rgb(32 16 48 / 0.04);
-  --scrollbar-thumb: rgb(86 16 165 / 0.18);
+    0 8px 28px rgb(27 34 48 / 0.14), 0 2px 8px rgb(27 34 48 / 0.08);
+  --field-shadow: 0 1px 2px rgb(27 34 48 / 0.05);
+  --scrollbar-thumb: rgb(70 80 95 / 0.25);
 }
 
 * {
@@ -83,9 +93,7 @@ html {
 }
 
 body {
-  background:
-    radial-gradient(circle at 100% 0%, rgb(86 16 165 / 0.035), transparent 34rem),
-    var(--background);
+  background: var(--background);
   color: var(--foreground);
   font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
   font-feature-settings: "cv11", "ss01";
@@ -94,7 +102,7 @@ body {
 }
 
 ::selection {
-  background: rgb(86 16 165 / 0.16);
+  background: rgb(86 16 165 / 0.24);
 }
 
 *:focus-visible {
@@ -248,7 +256,7 @@ body {
 }
 
 .grammar-editor .ProseMirror .selectedCell::after {
-  background: rgb(86 16 165 / 0.12);
+  background: rgb(86 16 165 / 0.2);
   content: "";
   inset: 0;
   pointer-events: none;
@@ -262,14 +270,13 @@ body {
 
 .surface-card {
   background: var(--surface);
-  border: 1px solid var(--border);
   box-shadow: var(--surface-shadow);
 }
 
 .hero-grid-lines {
   background-image: radial-gradient(
     circle at 1px 1px,
-    rgb(86 16 165 / 0.13) 1px,
+    rgb(86 16 165 / 0.22) 1px,
     transparent 0
   );
   background-size: 22px 22px;

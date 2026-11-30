@@ -193,10 +193,7 @@ export function AppShell({
           className="flex-1 overflow-y-auto px-3 py-2"
         >
           {navGroups.map((group) => (
-            <div key={group.label} className="mb-5">
-              <p className="mb-2 px-3 text-[10px] font-bold uppercase tracking-[0.16em] text-muted/75">
-                {group.label}
-              </p>
+            <div key={group.label} className="mb-2">
               <div className="space-y-0.5">
                 {group.items.map((item) => {
                   const active =
@@ -204,64 +201,69 @@ export function AppShell({
                     (item.href !== "/dashboard" &&
                       item.href !== "/admin" &&
                       pathname.startsWith(`${item.href}/`));
-                  const hasChildren = !!item.children?.length;
+                  const hasChildren = !!item.children?.length && !isAdmin;
                   const open = expanded === item.label;
                   const Icon = item.icon;
+                  const rowClass = cn(
+                    "group flex w-full min-w-0 items-center gap-2.5 rounded-lg px-3 py-2 text-[13px] font-medium transition-colors",
+                    active
+                      ? "bg-accent-soft text-accent"
+                      : "text-muted hover:bg-surface-secondary hover:text-foreground",
+                  );
 
-                  return (
-                    <div key={`${item.href}-${item.label}`}>
-                      <div className="flex items-center gap-0.5">
-                        <Link
-                          href={item.href}
-                          className={cn(
-                            "group flex min-w-0 flex-1 items-center gap-2.5 rounded-lg px-3 py-2 text-[13px] font-medium transition-colors",
-                            active
-                              ? "bg-accent-soft text-accent"
-                              : "text-muted hover:bg-surface-secondary hover:text-foreground",
-                          )}
+                  if (hasChildren) {
+                    return (
+                      <div key={`${item.href}-${item.label}`}>
+                        <button
+                          type="button"
+                          aria-expanded={open}
+                          onClick={() =>
+                            setExpanded((value) =>
+                              value === item.label ? null : item.label,
+                            )
+                          }
+                          className={rowClass}
                         >
                           <Icon className="size-[17px] shrink-0" />
                           <span className="truncate">{item.label}</span>
-                        </Link>
-                        {hasChildren && !isAdmin && (
-                          <button
-                            type="button"
-                            aria-label={`${open ? "Collapse" : "Expand"} ${item.label}`}
-                            onClick={() =>
-                              setExpanded((value) =>
-                                value === item.label ? null : item.label,
-                              )
-                            }
-                            className="rounded-md p-1.5 text-muted hover:bg-surface-secondary hover:text-foreground"
-                          >
-                            <ChevronDown
-                              className={cn(
-                                "size-3.5 transition-transform",
-                                open && "rotate-180",
-                              )}
-                            />
-                          </button>
+                          <ChevronDown
+                            className={cn(
+                              "ml-auto size-3.5 shrink-0 transition-transform",
+                              open && "rotate-180",
+                            )}
+                          />
+                        </button>
+                        {open && (
+                          <div className="ml-[27px] mt-0.5 space-y-0.5 border-l border-border pl-3">
+                            {item.children?.map((child) => (
+                              <Link
+                                key={child.href}
+                                href={child.href}
+                                className={cn(
+                                  "block rounded-md px-2.5 py-1.5 text-[12px] transition-colors",
+                                  pathname === child.href
+                                    ? "font-semibold text-accent"
+                                    : "text-muted hover:text-foreground",
+                                )}
+                              >
+                                {child.label}
+                              </Link>
+                            ))}
+                          </div>
                         )}
                       </div>
-                      {hasChildren && open && !isAdmin && (
-                        <div className="ml-[27px] mt-0.5 space-y-0.5 border-l border-border pl-3">
-                          {item.children?.map((child) => (
-                            <Link
-                              key={child.href}
-                              href={child.href}
-                              className={cn(
-                                "block rounded-md px-2.5 py-1.5 text-[12px] transition-colors",
-                                pathname === child.href
-                                  ? "font-semibold text-accent"
-                                  : "text-muted hover:text-foreground",
-                              )}
-                            >
-                              {child.label}
-                            </Link>
-                          ))}
-                        </div>
-                      )}
-                    </div>
+                    );
+                  }
+
+                  return (
+                    <Link
+                      key={`${item.href}-${item.label}`}
+                      href={item.href}
+                      className={rowClass}
+                    >
+                      <Icon className="size-[17px] shrink-0" />
+                      <span className="truncate">{item.label}</span>
+                    </Link>
                   );
                 })}
               </div>
@@ -317,7 +319,7 @@ export function AppShell({
       </aside>
 
       <div className="lg:pl-[264px]">
-        <header className="sticky top-0 z-30 flex h-[60px] items-center justify-between border-b border-border/80 bg-background/88 px-4 backdrop-blur-xl sm:px-6 lg:h-[68px] lg:px-8">
+        <header className="sticky top-0 z-30 flex h-[60px] items-center justify-between border-b border-border/80 bg-surface px-4 sm:px-6 lg:h-[68px] lg:px-8">
           <div className="flex items-center gap-2">
             <Button
               isIconOnly
@@ -442,19 +444,61 @@ export function AppShell({
             </div>
             <nav className="flex-1 overflow-y-auto px-3 py-4">
               {navGroups.map((group) => (
-                <div key={group.label} className="mb-5">
-                  <p className="mb-2 px-3 text-[10px] font-bold uppercase tracking-[0.16em] text-muted/75">
-                    {group.label}
-                  </p>
+                <div key={group.label} className="mb-2">
                   {group.items.map((item) => {
                     const Icon = item.icon;
+                    const hasChildren = !!item.children?.length && !isAdmin;
+                    const open = expanded === item.label;
+                    const rowClass =
+                      "flex w-full items-center gap-2.5 rounded-lg px-3 py-2.5 text-sm font-medium text-muted hover:bg-surface-secondary hover:text-foreground";
+
+                    if (hasChildren) {
+                      return (
+                        <div key={`${item.href}-${item.label}`}>
+                          <button
+                            type="button"
+                            aria-expanded={open}
+                            onClick={() =>
+                              setExpanded((value) =>
+                                value === item.label ? null : item.label,
+                              )
+                            }
+                            className={rowClass}
+                          >
+                            <Icon className="size-[17px]" />
+                            <span className="truncate">{item.label}</span>
+                            <ChevronDown
+                              className={cn(
+                                "ml-auto size-3.5 shrink-0 transition-transform",
+                                open && "rotate-180",
+                              )}
+                            />
+                          </button>
+                          {open && (
+                            <div className="ml-[27px] mt-0.5 space-y-0.5 border-l border-border pl-3">
+                              {item.children?.map((child) => (
+                                <Link
+                                  key={child.href}
+                                  href={child.href}
+                                  className="block rounded-md px-2.5 py-1.5 text-[13px] text-muted hover:text-foreground"
+                                >
+                                  {child.label}
+                                </Link>
+                              ))}
+                            </div>
+                          )}
+                        </div>
+                      );
+                    }
+
                     return (
                       <Link
                         key={`${item.href}-${item.label}`}
                         href={item.href}
-                        className="flex items-center gap-2.5 rounded-lg px-3 py-2.5 text-sm font-medium text-muted hover:bg-surface-secondary hover:text-foreground"
+                        className={rowClass}
                       >
-                        <Icon className="size-[17px]" /> {item.label}
+                        <Icon className="size-[17px]" />
+                        <span className="truncate">{item.label}</span>
                       </Link>
                     );
                   })}

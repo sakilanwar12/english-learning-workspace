@@ -186,7 +186,7 @@ export default function ProgressPage() {
                       dataKey="grammar"
                       name="Grammar"
                       stackId="a"
-                      fill="#16A34A"
+                      fill="#15803D"
                       radius={[0, 0, 0, 0]}
                       maxBarSize={30}
                     />
@@ -194,7 +194,7 @@ export default function ProgressPage() {
                       dataKey="reviews"
                       name="Reviews"
                       stackId="a"
-                      fill="#D97706"
+                      fill="#B45309"
                       radius={[3, 3, 0, 0]}
                       maxBarSize={30}
                     />
@@ -206,10 +206,10 @@ export default function ProgressPage() {
                   <span className="size-2 rounded-sm bg-accent" /> Words added
                 </span>
                 <span className="flex items-center gap-1.5">
-                  <span className="size-2 rounded-sm bg-[#16A34A]" /> Grammar notes
+                  <span className="size-2 rounded-sm bg-[#15803D]" /> Grammar notes
                 </span>
                 <span className="flex items-center gap-1.5">
-                  <span className="size-2 rounded-sm bg-[#D97706]" /> Reviews
+                  <span className="size-2 rounded-sm bg-[#B45309]" /> Reviews
                 </span>
               </div>
             </section>
