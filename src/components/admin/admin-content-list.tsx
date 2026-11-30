@@ -78,7 +78,7 @@ export function AdminContentList({
     const params = new URLSearchParams({
       contentType,
       page: String(page),
-      limit: "15",
+      limit: "10",
     });
     if (search) params.set("search", search);
     if (status) params.set("status", status);
@@ -186,30 +186,32 @@ export function AdminContentList({
         }
       />
 
-      <div className="mb-4 flex flex-col gap-2 rounded-2xl bg-surface p-2.5 sm:flex-row">
-        <div className="relative flex-1">
+      <div className="mb-4 flex flex-col gap-3 sm:flex-row sm:items-center">
+        <div className="relative w-full sm:w-[320px]">
           <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted" />
           <Input
             aria-label="Search admin content"
             value={searchInput}
             onChange={(event) => setSearchInput(event.target.value)}
-            placeholder="Search title, description or category..."
+            placeholder="Search..."
             className="w-full pl-9"
           />
         </div>
-        <div className="sm:w-[170px]">
-          <SelectField
-            value={status || "all"}
-            onChange={(value) => {
-              setStatus(value === "all" ? "" : value);
-              setPage(1);
-            }}
-            options={[
-              { value: "all", label: "All statuses" },
-              { value: "published", label: "Published" },
-              { value: "draft", label: "Draft" },
-            ]}
-          />
+        <div className="grid grid-cols-2 gap-2 sm:ml-auto sm:flex">
+          <div className="min-w-0 sm:w-[170px]">
+            <SelectField
+              value={status || "all"}
+              onChange={(value) => {
+                setStatus(value === "all" ? "" : value);
+                setPage(1);
+              }}
+              options={[
+                { value: "all", label: "All statuses" },
+                { value: "published", label: "Published" },
+                { value: "draft", label: "Draft" },
+              ]}
+            />
+          </div>
         </div>
       </div>
 

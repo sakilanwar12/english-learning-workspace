@@ -398,7 +398,7 @@ export default function RevisionPage() {
                           {card.word.tags.map((tag) => (
                             <span
                               key={tag}
-                              className="rounded-full border border-border px-2 py-0.5 text-[9px] text-muted"
+                              className="rounded-full bg-surface-secondary px-2 py-0.5 text-[9px] text-muted"
                             >
                               {tag}
                             </span>

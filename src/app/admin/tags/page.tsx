@@ -87,14 +87,14 @@ export default function AdminTagsPage() {
         description="Tags add fine-grained topics to learning content and vocabulary items. Rename a tag everywhere at once."
       />
 
-      <div className="mb-4 max-w-md">
-        <div className="relative">
+      <div className="mb-4 flex flex-col gap-3 sm:flex-row sm:items-center">
+        <div className="relative w-full sm:w-[320px]">
           <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted" />
           <Input
             aria-label="Search tags"
             value={search}
             onChange={(event) => setSearch(event.target.value)}
-            placeholder="Search tags..."
+            placeholder="Search..."
             className="w-full pl-9"
           />
         </div>

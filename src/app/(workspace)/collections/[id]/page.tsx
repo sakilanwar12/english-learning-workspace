@@ -239,37 +239,39 @@ export default function CollectionDetailPage() {
         )}
       </div>
 
-      <div className="mb-3 flex flex-col gap-2 rounded-2xl bg-surface p-2.5 sm:flex-row">
-        <div className="relative flex-1">
+      <div className="mb-4 flex flex-col gap-3 sm:flex-row sm:items-center">
+        <div className="relative w-full sm:w-[320px]">
           <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted" />
           <Input
             aria-label="Search collection"
             value={search}
             onChange={(event) => setSearch(event.target.value)}
-            placeholder="Search this collection..."
+            placeholder="Search..."
             className="w-full pl-9"
           />
         </div>
         {collection.collectionType === "mixed" && (
-          <div className="inline-flex w-fit rounded-lg border border-border bg-surface-secondary/50 p-0.5">
-            {[
-              ["all", "All"],
-              ["vocabulary", "Words"],
-              ["grammar", "Grammar"],
-            ].map(([value, label]) => (
-              <button
-                key={value}
-                type="button"
-                onClick={() => setFilter(value as Filter)}
-                className={`rounded-md px-3 py-1.5 text-[11px] font-semibold transition-colors ${
-                  filter === value
-                    ? "bg-surface text-foreground shadow-sm"
-                    : "text-muted"
-                }`}
-              >
-                {label}
-              </button>
-            ))}
+          <div className="grid grid-cols-2 gap-2 sm:ml-auto sm:flex">
+            <div className="inline-flex w-fit rounded-lg border border-border bg-surface-secondary/50 p-0.5">
+              {[
+                ["all", "All"],
+                ["vocabulary", "Words"],
+                ["grammar", "Grammar"],
+              ].map(([value, label]) => (
+                <button
+                  key={value}
+                  type="button"
+                  onClick={() => setFilter(value as Filter)}
+                  className={`rounded-md px-3 py-1.5 text-[11px] font-semibold transition-colors ${
+                    filter === value
+                      ? "bg-surface text-foreground shadow-sm"
+                      : "text-muted"
+                  }`}
+                >
+                  {label}
+                </button>
+              ))}
+            </div>
           </div>
         )}
       </div>

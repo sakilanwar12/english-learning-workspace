@@ -57,7 +57,7 @@ export default function ExplorePage() {
   const load = useCallback(async () => {
     setLoading(true);
     setError("");
-    const params = new URLSearchParams({ page: String(page), limit: "12" });
+    const params = new URLSearchParams({ page: String(page), limit: "10" });
     if (type !== "all") params.set("contentType", type);
     if (search) params.set("search", search);
     if (category) params.set("category", category);
@@ -122,8 +122,18 @@ export default function ExplorePage() {
         }
       />
 
-      <div className="mb-4 space-y-3 rounded-2xl bg-surface p-3">
-        <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
+      <div className="mb-4 flex flex-col gap-3 sm:flex-row sm:items-center">
+        <div className="relative w-full sm:w-[320px]">
+          <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted" />
+          <Input
+            aria-label="Search learning content"
+            value={searchInput}
+            onChange={(event) => setSearchInput(event.target.value)}
+            placeholder="Search..."
+            className="w-full pl-9"
+          />
+        </div>
+        <div className="grid grid-cols-2 gap-2 sm:ml-auto sm:flex">
           <div className="inline-flex w-fit rounded-lg border border-border bg-surface-secondary/50 p-0.5">
             {[
               ["all", "All"],
@@ -147,51 +157,39 @@ export default function ExplorePage() {
               </button>
             ))}
           </div>
-          <div className="relative flex-1">
-            <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted" />
-            <Input
-              aria-label="Search learning content"
-              value={searchInput}
-              onChange={(event) => setSearchInput(event.target.value)}
-              placeholder="Search sets, topics, tags..."
-              className="w-full pl-9"
+          <div className="min-w-0 sm:w-[170px]">
+            <SelectField
+              value={category || null}
+              onChange={(value) => {
+                setCategory(value === "all" ? "" : value);
+                setPage(1);
+              }}
+              placeholder="All categories"
+              options={[
+                { value: "all", label: "All categories" },
+                ...(meta?.categories || []).map((name) => ({
+                  value: name,
+                  label: name,
+                })),
+              ]}
             />
           </div>
-          <div className="grid grid-cols-2 gap-2 sm:flex">
-            <div className="sm:w-[170px]">
-              <SelectField
-                value={category || null}
-                onChange={(value) => {
-                  setCategory(value === "all" ? "" : value);
-                  setPage(1);
-                }}
-                placeholder="All categories"
-                options={[
-                  { value: "all", label: "All categories" },
-                  ...(meta?.categories || []).map((name) => ({
-                    value: name,
-                    label: name,
-                  })),
-                ]}
-              />
-            </div>
-            <div className="sm:w-[145px]">
-              <SelectField
-                value={difficulty || null}
-                onChange={(value) => {
-                  setDifficulty(value === "all" ? "" : value);
-                  setPage(1);
-                }}
-                placeholder="Difficulty"
-                options={[
-                  { value: "all", label: "Any level" },
-                  ...DIFFICULTIES.map((value) => ({
-                    value,
-                    label: value.charAt(0).toUpperCase() + value.slice(1),
-                  })),
-                ]}
-              />
-            </div>
+          <div className="min-w-0 sm:w-[145px]">
+            <SelectField
+              value={difficulty || null}
+              onChange={(value) => {
+                setDifficulty(value === "all" ? "" : value);
+                setPage(1);
+              }}
+              placeholder="Difficulty"
+              options={[
+                { value: "all", label: "Any level" },
+                ...DIFFICULTIES.map((value) => ({
+                  value,
+                  label: value.charAt(0).toUpperCase() + value.slice(1),
+                })),
+              ]}
+            />
           </div>
         </div>
       </div>
@@ -308,30 +306,32 @@ export default function ExplorePage() {
           </div>
 
           {meta && meta.pages > 1 && (
-            <div className="mt-5 flex items-center justify-center gap-2">
-              <Button
-                isIconOnly
-                variant="outline"
-                size="sm"
-                aria-label="Previous page"
-                isDisabled={page <= 1}
-                onPress={() => setPage((value) => value - 1)}
-              >
-                <ChevronLeft className="size-3.5" />
-              </Button>
-              <span className="text-[11px] text-muted">
-                {meta.page} / {meta.pages}
-              </span>
-              <Button
-                isIconOnly
-                variant="outline"
-                size="sm"
-                aria-label="Next page"
-                isDisabled={page >= meta.pages}
-                onPress={() => setPage((value) => value + 1)}
-              >
-                <ChevronRight className="size-3.5" />
-              </Button>
+            <div className="mt-5 flex flex-col items-center gap-2">
+              <div className="flex items-center gap-2">
+                <Button
+                  isIconOnly
+                  variant="outline"
+                  size="sm"
+                  aria-label="Previous page"
+                  isDisabled={page <= 1}
+                  onPress={() => setPage((value) => value - 1)}
+                >
+                  <ChevronLeft className="size-3.5" />
+                </Button>
+                <span className="text-[11px] text-muted">
+                  {meta.page} / {meta.pages}
+                </span>
+                <Button
+                  isIconOnly
+                  variant="outline"
+                  size="sm"
+                  aria-label="Next page"
+                  isDisabled={page >= meta.pages}
+                  onPress={() => setPage((value) => value + 1)}
+                >
+                  <ChevronRight className="size-3.5" />
+                </Button>
+              </div>
             </div>
           )}
         </>

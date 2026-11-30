@@ -99,7 +99,7 @@ export default function AdminUsersPage() {
   const load = useCallback(async () => {
     setLoading(true);
     setError("");
-    const params = new URLSearchParams({ page: String(page), limit: "20" });
+    const params = new URLSearchParams({ page: String(page), limit: "10" });
     if (search) params.set("search", search);
     if (role) params.set("role", role);
     if (status) params.set("status", status);
@@ -159,30 +159,21 @@ export default function AdminUsersPage() {
         eyebrow="People"
         title="Users"
         description="Manage account access and administrator roles. Disabling an account preserves all of its learning data."
-        actions={
-          <div className="flex h-9 items-center gap-2 rounded-lg border border-border bg-surface px-3 text-xs">
-            <Users className="size-3.5 text-accent" />
-            <span className="font-semibold text-foreground">
-              {meta?.total ?? "—"}
-            </span>
-            <span className="text-muted">total users</span>
-          </div>
-        }
       />
 
-      <div className="mb-4 flex flex-col gap-2 rounded-2xl bg-surface p-2.5 sm:flex-row">
-        <div className="relative flex-1">
+      <div className="mb-4 flex flex-col gap-3 sm:flex-row sm:items-center">
+        <div className="relative w-full sm:w-[320px]">
           <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted" />
           <Input
             aria-label="Search users"
             value={searchInput}
             onChange={(event) => setSearchInput(event.target.value)}
-            placeholder="Search by name or email..."
+            placeholder="Search..."
             className="w-full pl-9"
           />
         </div>
-        <div className="grid grid-cols-2 gap-2 sm:flex">
-          <div className="sm:w-[150px]">
+        <div className="grid grid-cols-2 gap-2 sm:ml-auto sm:flex">
+          <div className="min-w-0 sm:w-[150px]">
             <SelectField
               value={role || "all"}
               onChange={(value) => {
@@ -196,7 +187,7 @@ export default function AdminUsersPage() {
               ]}
             />
           </div>
-          <div className="sm:w-[155px]">
+          <div className="min-w-0 sm:w-[155px]">
             <SelectField
               value={status || "all"}
               onChange={(value) => {
@@ -211,6 +202,11 @@ export default function AdminUsersPage() {
             />
           </div>
         </div>
+        <span className="flex items-center gap-1.5 text-[11px] text-muted">
+          <Users className="size-3.5 text-accent" />
+          <span className="font-semibold text-foreground">{meta?.total ?? "—"}</span>
+          total users
+        </span>
       </div>
 
       {error && <InlineError message={error} />}

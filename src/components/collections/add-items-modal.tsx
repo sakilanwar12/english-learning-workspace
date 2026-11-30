@@ -171,13 +171,13 @@ export function AddItemsModal({
           </div>
         )}
 
-        <div className="relative">
+        <div className="relative w-full sm:w-[320px]">
           <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted" />
           <Input
             aria-label="Search items"
             value={search}
             onChange={(event) => setSearch(event.target.value)}
-            placeholder="Search by word, meaning or title..."
+            placeholder="Search..."
             className="w-full pl-9"
           />
         </div>

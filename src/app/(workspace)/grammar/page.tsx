@@ -65,7 +65,7 @@ export default function GrammarPage() {
   const loadNotes = useCallback(async () => {
     setLoading(true);
     setError("");
-    const params = new URLSearchParams({ page: String(page), limit: "24" });
+    const params = new URLSearchParams({ page: String(page), limit: "10" });
     if (search) params.set("search", search);
     if (categoryId) params.set("categoryId", categoryId);
     try {
@@ -133,33 +133,35 @@ export default function GrammarPage() {
         }
       />
 
-      <div className="mb-4 flex flex-col gap-3 rounded-2xl bg-surface p-3 sm:flex-row">
-        <div className="relative flex-1">
+      <div className="mb-4 flex flex-col gap-3 sm:flex-row sm:items-center">
+        <div className="relative w-full sm:w-[320px]">
           <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted" />
           <Input
             aria-label="Search grammar notes"
             value={searchInput}
             onChange={(event) => setSearchInput(event.target.value)}
-            placeholder="Search titles, summaries or tags..."
+            placeholder="Search..."
             className="w-full pl-9"
           />
         </div>
-        <div className="sm:w-[210px]">
-          <SelectField
-            value={categoryId || null}
-            onChange={(value) => {
-              setCategoryId(value === "all" ? "" : value);
-              setPage(1);
-            }}
-            placeholder="All categories"
-            options={[
-              { value: "all", label: "All categories" },
-              ...categories.map((category) => ({
-                value: category._id,
-                label: category.name,
-              })),
-            ]}
-          />
+        <div className="grid grid-cols-2 gap-2 sm:ml-auto sm:flex">
+          <div className="min-w-0 sm:w-[210px]">
+            <SelectField
+              value={categoryId || null}
+              onChange={(value) => {
+                setCategoryId(value === "all" ? "" : value);
+                setPage(1);
+              }}
+              placeholder="All categories"
+              options={[
+                { value: "all", label: "All categories" },
+                ...categories.map((category) => ({
+                  value: category._id,
+                  label: category.name,
+                })),
+              ]}
+            />
+          </div>
         </div>
       </div>
 
@@ -278,26 +280,28 @@ export default function GrammarPage() {
             })}
           </div>
           {meta && meta.pages > 1 && (
-            <div className="mt-4 flex items-center justify-center gap-2">
-              <Button
-                size="sm"
-                variant="outline"
-                isDisabled={page <= 1}
-                onPress={() => setPage((value) => value - 1)}
-              >
-                Previous
-              </Button>
-              <span className="text-[11px] text-muted">
-                {meta.page} / {meta.pages}
-              </span>
-              <Button
-                size="sm"
-                variant="outline"
-                isDisabled={page >= meta.pages}
-                onPress={() => setPage((value) => value + 1)}
-              >
-                Next
-              </Button>
+            <div className="mt-4 flex flex-col items-center gap-2">
+              <div className="flex items-center gap-2">
+                <Button
+                  size="sm"
+                  variant="outline"
+                  isDisabled={page <= 1}
+                  onPress={() => setPage((value) => value - 1)}
+                >
+                  Previous
+                </Button>
+                <span className="text-[11px] text-muted">
+                  {meta.page} / {meta.pages}
+                </span>
+                <Button
+                  size="sm"
+                  variant="outline"
+                  isDisabled={page >= meta.pages}
+                  onPress={() => setPage((value) => value + 1)}
+                >
+                  Next
+                </Button>
+              </div>
             </div>
           )}
         </>
