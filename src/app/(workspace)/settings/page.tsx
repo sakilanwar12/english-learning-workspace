@@ -2,7 +2,6 @@
 
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
-import { useTheme } from "next-themes";
 import {
   Button,
   Chip,
@@ -19,11 +18,8 @@ import {
   EyeOff,
   KeyRound,
   LogOut,
-  Monitor,
-  Moon,
   Settings,
   ShieldCheck,
-  Sun,
   Trash2,
   UserRound,
 } from "lucide-react";
@@ -51,14 +47,13 @@ const tabs: Array<{ value: Tab; label: string; icon: React.ReactNode }> = [
 ];
 
 const defaultPreferences: Preferences = {
-  theme: "system",
+  theme: "light",
   dailyReviewGoal: 10,
   interests: [],
   defaultVocabularyView: "list",
 };
 
 export default function SettingsPage() {
-  const user = useCurrentUser();
   const [tab, setTab] = useState<Tab>("profile");
 
   return (
@@ -90,11 +85,6 @@ export default function SettingsPage() {
       {tab === "profile" && <ProfilePanel />}
       {tab === "preferences" && <PreferencesPanel />}
       {tab === "account" && <AccountPanel />}
-
-      <p className="mt-6 flex items-center gap-1.5 text-[10px] text-muted">
-        <ShieldCheck className="size-3.5" />
-        Signed in as {user.email}. Your learning data is private to your account.
-      </p>
     </>
   );
 }
@@ -136,9 +126,6 @@ function ProfilePanel() {
     <div className="grid gap-5 xl:grid-cols-[1fr_300px]">
       <section className="surface-card rounded-2xl p-5">
         <h2 className="text-sm font-semibold text-foreground">Profile details</h2>
-        <p className="mt-0.5 text-[11px] text-muted">
-          This information appears in your workspace greeting and account menu.
-        </p>
         <div className="mt-5 max-w-lg space-y-4">
           {error && <InlineError message={error} />}
           <div className="flex items-center gap-3">
@@ -226,13 +213,6 @@ function ProfilePanel() {
             </div>
           </div>
         </div>
-        <div className="rounded-xl border border-border bg-surface-secondary/40 p-4">
-          <p className="text-[11px] font-semibold text-foreground">Email changes</p>
-          <p className="mt-1 text-[10px] leading-5 text-muted">
-            Your email is your sign-in identity. Changing it takes effect
-            immediately; there is no verification step in this version.
-          </p>
-        </div>
       </aside>
     </div>
   );
@@ -240,12 +220,10 @@ function ProfilePanel() {
 
 function PreferencesPanel() {
   const router = useRouter();
-  const { theme, setTheme } = useTheme();
   const [preferences, setPreferences] = useState<Preferences>(defaultPreferences);
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState("");
-  const [loaded, setLoaded] = useState(false);
 
   useEffect(() => {
     async function load() {
@@ -255,12 +233,11 @@ function PreferencesPanel() {
         );
         if (result) {
           setPreferences({
-            theme: result.theme || "system",
+            theme: "light",
             dailyReviewGoal: result.dailyReviewGoal || 10,
             interests: result.interests || [],
             defaultVocabularyView: result.defaultVocabularyView || "list",
           });
-          setLoaded(true);
         }
       } catch (err) {
         setError(
@@ -275,14 +252,6 @@ function PreferencesPanel() {
     void load();
   }, []);
 
-  // Align the active theme with the saved preference once it is known.
-  useEffect(() => {
-    if (loaded && theme && theme !== preferences.theme) {
-      setTheme(preferences.theme);
-    }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [loaded]);
-
   async function save() {
     const parsed = preferencesSchema.safeParse(preferences);
     if (!parsed.success) {
@@ -296,7 +265,6 @@ function PreferencesPanel() {
         method: "PUT",
         body: JSON.stringify(parsed.data),
       });
-      setTheme(parsed.data.theme);
       toast.success("Preferences saved");
       router.refresh();
     } catch (err) {
@@ -321,44 +289,8 @@ function PreferencesPanel() {
   return (
     <section className="surface-card max-w-3xl rounded-2xl p-5">
       <h2 className="text-sm font-semibold text-foreground">Learning preferences</h2>
-      <p className="mt-0.5 text-[11px] text-muted">
-        Tune the workspace to match how you like to study.
-      </p>
       <div className="mt-5 space-y-5">
         {error && <InlineError message={error} />}
-        <div>
-          <p className="text-[11px] font-semibold text-foreground">Theme</p>
-          <p className="mt-0.5 text-[10px] text-muted">
-            Applies across the entire workspace.
-          </p>
-          <div className="mt-2 grid max-w-md grid-cols-3 gap-2">
-            {[
-              { value: "light", label: "Light", icon: <Sun className="size-4" /> },
-              { value: "dark", label: "Dark", icon: <Moon className="size-4" /> },
-              { value: "system", label: "System", icon: <Monitor className="size-4" /> },
-            ].map((option) => (
-              <button
-                key={option.value}
-                type="button"
-                onClick={() =>
-                  setPreferences((current) => ({
-                    ...current,
-                    theme: option.value as Preferences["theme"],
-                  }))
-                }
-                className={cn(
-                  "flex flex-col items-center gap-1.5 rounded-xl border p-3 text-[10px] font-medium transition-colors",
-                  preferences.theme === option.value
-                    ? "border-accent bg-accent-soft text-accent"
-                    : "border-border text-muted hover:border-accent/30",
-                )}
-              >
-                {option.icon} {option.label}
-              </button>
-            ))}
-          </div>
-        </div>
-
         <div className="max-w-md">
           <TextField className="w-full">
             <Label>Daily review goal</Label>
@@ -378,19 +310,11 @@ function PreferencesPanel() {
               }
             />
           </TextField>
-          <p className="mt-1 text-[10px] text-muted">
-            Between 1 and 200 words per day. Used on your dashboard and progress
-            page.
-          </p>
         </div>
 
         <div>
           <p className="text-[11px] font-semibold text-foreground">
             Preferred learning interests
-          </p>
-          <p className="mt-0.5 text-[10px] text-muted">
-            Used to personalize <span className="text-accent">suggested content</span>{" "}
-            on your dashboard.
           </p>
           <div className="mt-2 flex flex-wrap gap-1.5">
             {INTEREST_OPTIONS.map((interest) => {
@@ -419,26 +343,6 @@ function PreferencesPanel() {
               );
             })}
           </div>
-        </div>
-
-        <div className="max-w-md">
-          <SelectField
-            label="Default vocabulary view"
-            value={preferences.defaultVocabularyView}
-            onChange={(value) =>
-              setPreferences((current) => ({
-                ...current,
-                defaultVocabularyView: value as "list" | "spreadsheet",
-              }))
-            }
-            options={[
-              { value: "list", label: "List view" },
-              { value: "spreadsheet", label: "Spreadsheet view" },
-            ]}
-          />
-          <p className="mt-1 text-[10px] text-muted">
-            You can always switch views from the vocabulary page.
-          </p>
         </div>
 
         <Button onPress={save} isDisabled={saving}>
@@ -549,9 +453,6 @@ function AccountPanel() {
           <KeyRound className="size-4 text-accent" />
           <h2 className="text-sm font-semibold text-foreground">Change password</h2>
         </div>
-        <p className="mt-0.5 text-[11px] text-muted">
-          Changing your password signs out other devices.
-        </p>
         <div className="mt-4 max-w-md space-y-3">
           {passwordError && <InlineError message={passwordError} />}
           <TextField className="w-full">
@@ -598,9 +499,6 @@ function AccountPanel() {
 
       <section className="surface-card rounded-2xl p-5">
         <h2 className="text-sm font-semibold text-foreground">Session</h2>
-        <p className="mt-0.5 text-[11px] text-muted">
-          Sign out of this browser. Your learning data stays safe.
-        </p>
         <Button
           className="mt-4"
           variant="outline"

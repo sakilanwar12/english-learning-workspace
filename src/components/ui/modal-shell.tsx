@@ -7,7 +7,6 @@ export function ModalShell({
   open,
   onOpenChange,
   title,
-  description,
   children,
   footer,
   size = "md",
@@ -31,11 +30,6 @@ export function ModalShell({
             <Modal.Heading className="font-display text-[1.65rem] leading-none text-foreground">
               {title}
             </Modal.Heading>
-            {description && (
-              <p className="mt-1.5 pr-8 text-xs leading-5 text-muted">
-                {description}
-              </p>
-            )}
           </Modal.Header>
           <Modal.Body className="py-4">{children}</Modal.Body>
           {footer && <Modal.Footer>{footer}</Modal.Footer>}

@@ -330,7 +330,7 @@ export default function CollectionDetailPage() {
                   className={`flex size-9 shrink-0 items-center justify-center rounded-lg ${
                     isWord
                       ? "bg-accent-soft font-display text-sm text-accent"
-                      : "bg-[#E7F4EC] text-[#167A55] dark:bg-[#173424] dark:text-[#86efac]"
+                      : "bg-[#E7F4EC] text-[#167A55]"
                   }`}
                 >
                   {isWord ? (
@@ -423,13 +423,6 @@ export default function CollectionDetailPage() {
             );
           })}
         </div>
-      )}
-
-      {items.length > 0 && (
-        <p className="mt-3 text-[10px] text-muted">
-          Drag items to reorder, or use the arrow controls on mobile. Ordering is
-          saved automatically.
-        </p>
       )}
 
       <AddItemsModal

@@ -56,18 +56,6 @@ export default function LoginPage() {
 
   return (
     <div>
-      <div className="mb-8">
-        <p className="mb-2.5 text-[11px] font-bold uppercase tracking-[0.2em] text-accent">
-          Welcome back
-        </p>
-        <h1 className="font-display text-[2.9rem] leading-none text-foreground">
-          Pick up where you left off.
-        </h1>
-        <p className="mt-3 text-sm leading-6 text-muted">
-          Sign in to your vocabulary, grammar notes and review queue.
-        </p>
-      </div>
-
       {serverError && (
         <div
           role="alert"
@@ -167,7 +155,6 @@ export default function LoginPage() {
       </form>
 
       <p className="mt-7 text-center text-sm text-muted">
-        New to Lingua?{" "}
         <Link href="/register" className="font-semibold text-accent hover:underline">
           Create your workspace
         </Link>

@@ -232,10 +232,6 @@ export default function AdminCategoriesPage() {
             maxLength={100}
           />
         </TextField>
-        <p className="mt-2 text-[10px] leading-5 text-muted">
-          If another category already has this name, the content will merge into
-          it.
-        </p>
       </ModalShell>
     </>
   );

@@ -390,11 +390,6 @@ export default function AdminUsersPage() {
         </>
       )}
 
-      <p className="mt-3 text-[10px] leading-5 text-muted">
-        You cannot remove your own admin access or disable your own account. At
-        least one active administrator must always remain.
-      </p>
-
       <ConfirmDialog
         open={!!pending}
         onOpenChange={(open) => !open && setPending(null)}

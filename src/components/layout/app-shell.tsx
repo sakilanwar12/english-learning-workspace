@@ -33,7 +33,6 @@ import type { SessionUser } from "@/lib/auth";
 import { apiFetch } from "@/lib/client-api";
 import { cn, initials } from "@/lib/utils";
 import { BrandMark } from "@/components/brand-mark";
-import { ThemeToggle } from "@/components/theme-toggle";
 import { UserProvider } from "@/components/layout/user-context";
 
 type NavChild = { label: string; href: string };
@@ -64,7 +63,6 @@ const workspaceNav: { label: string; items: NavItem[] }[] = [
         icon: BookOpen,
         children: [
           { label: "All words", href: "/vocabulary" },
-          { label: "Spreadsheet", href: "/vocabulary/spreadsheet" },
           { label: "Collections", href: "/collections" },
         ],
       },
@@ -356,7 +354,6 @@ export function AppShell({
               <GraduationCap className="size-3.5" />
               Review due words
             </Link>
-            <ThemeToggle />
             <UserMenu user={user} isAdmin={isAdmin} signingOut={signingOut} onSignOut={signOut} />
           </div>
         </header>

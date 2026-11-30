@@ -137,10 +137,6 @@ export default function AdminTagsPage() {
                   <p className="truncate text-[11px] font-semibold text-foreground">
                     {entry.tag}
                   </p>
-                  <p className="text-[9px] text-muted">
-                    Used {entry.count} time{entry.count === 1 ? "" : "s"} across
-                    content and vocabulary items
-                  </p>
                 </div>
                 <div className="flex items-center gap-2">
                   <span className="rounded-full bg-surface-secondary px-2 py-0.5 text-[9px] text-muted">

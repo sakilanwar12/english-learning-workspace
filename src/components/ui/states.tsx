@@ -5,7 +5,6 @@ import { cn } from "@/lib/utils";
 export function EmptyState({
   icon,
   title,
-  description,
   action,
   className,
 }: {
@@ -26,9 +25,6 @@ export function EmptyState({
         {icon || <Inbox className="size-5" />}
       </span>
       <h3 className="text-sm font-semibold text-foreground">{title}</h3>
-      {description && (
-        <p className="mt-1.5 max-w-sm text-xs leading-5 text-muted">{description}</p>
-      )}
       {action && <div className="mt-5">{action}</div>}
     </div>
   );
@@ -78,11 +74,6 @@ export function InlineError({ message }: { message: string }) {
 export function PageSkeleton() {
   return (
     <div className="space-y-6" aria-label="Loading page">
-      <div className="space-y-3">
-        <Skeleton className="h-3 w-28 rounded" />
-        <Skeleton className="h-10 w-72 rounded-lg" />
-        <Skeleton className="h-4 w-96 max-w-full rounded" />
-      </div>
       <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
         {Array.from({ length: 4 }).map((_, index) => (
           <Skeleton key={index} className="h-28 rounded-2xl" />

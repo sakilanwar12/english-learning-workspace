@@ -18,7 +18,6 @@ import {
   Compass,
   FileText,
   Search,
-  Sparkles,
 } from "lucide-react";
 import { PageHeader } from "@/components/ui/page-header";
 import { SelectField } from "@/components/ui/select-field";
@@ -122,27 +121,6 @@ export default function ExplorePage() {
           </Link>
         }
       />
-
-      <section className="relative mb-5 overflow-hidden rounded-2xl border border-border bg-surface p-5 sm:p-7">
-        <div className="hero-grid-lines pointer-events-none absolute inset-0 opacity-[0.22]" />
-        <div className="relative flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-          <div className="max-w-xl">
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-accent-soft px-2.5 py-1 text-[10px] font-semibold text-accent">
-              <Sparkles className="size-3" /> Thoughtfully collected
-            </span>
-            <h2 className="mt-3 font-display text-[2rem] leading-[1.05] text-foreground">
-              Learn something worth keeping today.
-            </h2>
-            <p className="mt-2 text-xs leading-5 text-muted">
-              Save a bookmark to keep the original in your library, or copy it to
-              make it completely your own.
-            </p>
-          </div>
-          <div className="hidden size-24 shrink-0 items-center justify-center rounded-full border border-accent/15 bg-accent-soft/60 text-accent sm:flex">
-            <Compass className="size-9" strokeWidth={1.5} />
-          </div>
-        </div>
-      </section>
 
       <div className="mb-4 space-y-3 rounded-2xl border border-border bg-surface p-3">
         <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
@@ -262,7 +240,7 @@ export default function ExplorePage() {
                     className={`flex size-9 items-center justify-center rounded-xl ${
                       content.contentType === "vocabulary"
                         ? "bg-accent-soft text-accent"
-                        : "bg-[#E7F4EC] text-[#167A55] dark:bg-[#173424] dark:text-[#86efac]"
+                        : "bg-[#E7F4EC] text-[#167A55]"
                     }`}
                   >
                     {content.contentType === "vocabulary" ? (
@@ -304,7 +282,7 @@ export default function ExplorePage() {
                     {content.title}
                   </h2>
                   <p className="mt-1 line-clamp-2 min-h-[40px] text-[11px] leading-5 text-muted">
-                    {content.description || "Open to read this learning content."}
+                    {content.description}
                   </p>
                 </Link>
 

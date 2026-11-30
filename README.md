@@ -18,7 +18,7 @@ The app is built as a real CRUD product: statistics come from MongoDB, list and 
 - **Progress** — real daily activity, streaks, accuracy, review volume, and vocabulary growth charts.
 - **Settings** — profile, avatar URL, theme, daily review goal, interests, default vocabulary view, password change, and password-confirmed account deletion.
 - **Admin console** — content CRUD and publishing, spreadsheet-style vocabulary item entry, grammar content, taxonomy management, users/roles/status, reports, and admin settings.
-- **Responsive UI** — desktop sidebar, mobile drawer, mobile bottom navigation, light/dark themes, and accessible HeroUI controls.
+- **Responsive UI** — desktop sidebar, mobile drawer, mobile bottom navigation, and accessible HeroUI controls.
 
 ## Stack
 

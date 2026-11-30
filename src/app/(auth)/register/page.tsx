@@ -58,19 +58,6 @@ export default function RegisterPage() {
 
   return (
     <div>
-      <div className="mb-7">
-        <p className="mb-2.5 text-[11px] font-bold uppercase tracking-[0.2em] text-accent">
-          Start your workspace
-        </p>
-        <h1 className="font-display text-[2.9rem] leading-none text-foreground">
-          A quieter way to learn English.
-        </h1>
-        <p className="mt-3 text-sm leading-6 text-muted">
-          Your dashboard is ready immediately. No OTP, no verification email,
-          no setup maze.
-        </p>
-      </div>
-
       {serverError && (
         <div
           role="alert"
@@ -164,11 +151,6 @@ export default function RegisterPage() {
           )}
         </TextField>
 
-        <p className="text-[11px] leading-5 text-muted">
-          By creating an account, you agree to keep your learning content
-          private and use the workspace responsibly.
-        </p>
-
         <Button
           type="submit"
           fullWidth
@@ -187,7 +169,6 @@ export default function RegisterPage() {
       </form>
 
       <p className="mt-6 text-center text-sm text-muted">
-        Already have an account?{" "}
         <Link href="/login" className="font-semibold text-accent hover:underline">
           Sign in
         </Link>

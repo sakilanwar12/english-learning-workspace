@@ -3,7 +3,6 @@ import { cn } from "@/lib/utils";
 export function StatCard({
   label,
   value,
-  hint,
   icon,
   className,
 }: {
@@ -31,7 +30,6 @@ export function StatCard({
       <p className="mt-3 text-[1.9rem] font-semibold leading-none tracking-[-0.04em] text-foreground">
         {value}
       </p>
-      {hint && <p className="mt-2 text-[11px] text-muted">{hint}</p>}
     </div>
   );
 }

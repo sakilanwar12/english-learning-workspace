@@ -18,7 +18,7 @@ import {
 } from "lucide-react";
 import { PageHeader } from "@/components/ui/page-header";
 import { useCurrentUser } from "@/components/layout/user-context";
-import { APP_NAME, APP_TAGLINE } from "@/lib/constants";
+import { APP_NAME } from "@/lib/constants";
 import { formatDate } from "@/lib/utils";
 
 export default function AdminSettingsPage() {
@@ -48,45 +48,36 @@ export default function AdminSettingsPage() {
                 Platform configuration
               </h2>
             </div>
-            <p className="mt-0.5 text-[11px] text-muted">
-              Read-only summary of how this deployment is configured.
-            </p>
             <dl className="mt-4 grid gap-3 sm:grid-cols-2">
               <ConfigRow
                 icon={<BookOpen className="size-3.5" />}
                 label="Application"
                 value={APP_NAME}
-                hint={APP_TAGLINE}
               />
               <ConfigRow
                 icon={<Database className="size-3.5" />}
                 label="Database"
                 value="MongoDB via Mongoose"
-                hint="Connection supplied by MONGODB_URI"
               />
               <ConfigRow
                 icon={<KeyRound className="size-3.5" />}
                 label="Authentication"
                 value="Signed HTTP-only session"
-                hint="bcrypt password hashing · SameSite=Lax"
               />
               <ConfigRow
                 icon={<Mail className="size-3.5" />}
                 label="Password reset"
                 value="Architecture ready"
-                hint="Requires an email provider in production"
               />
               <ConfigRow
                 icon={<Lock className="size-3.5" />}
                 label="Private data"
                 value="Per-user ownership"
-                hint="Every personal query filters by session user"
               />
               <ConfigRow
                 icon={<ShieldCheck className="size-3.5" />}
                 label="Admin access"
                 value="Server-side role checks"
-                hint="Client role claims are never trusted"
               />
             </dl>
           </section>
@@ -95,58 +86,14 @@ export default function AdminSettingsPage() {
             <h2 className="text-sm font-semibold text-foreground">
               Content operations
             </h2>
-            <p className="mt-0.5 text-[11px] text-muted">
-              Shortcuts to the taxonomy and publishing tools.
-            </p>
             <div className="mt-3 grid gap-2 sm:grid-cols-2">
-              <OperationLink
-                href="/admin/vocabulary"
-                title="Vocabulary sets"
-                description="Create, edit and publish curated word sets."
-              />
-              <OperationLink
-                href="/admin/grammar"
-                title="Grammar guides"
-                description="Write and publish rich grammar references."
-              />
-              <OperationLink
-                href="/admin/categories"
-                title="Categories"
-                description="Rename a category across all content."
-              />
-              <OperationLink
-                href="/admin/tags"
-                title="Tags"
-                description="Keep search topics consistent."
-              />
+              <OperationLink href="/admin/vocabulary" title="Vocabulary sets" />
+              <OperationLink href="/admin/grammar" title="Grammar guides" />
+              <OperationLink href="/admin/categories" title="Categories" />
+              <OperationLink href="/admin/tags" title="Tags" />
             </div>
           </section>
 
-          <section className="rounded-xl border border-border bg-surface-secondary/40 p-4">
-            <h2 className="text-xs font-semibold text-foreground">
-              Deployment checklist
-            </h2>
-            <ul className="mt-2 space-y-1.5 text-[10px] leading-5 text-muted">
-              <li>
-                • Set <code className="rounded bg-surface px-1">MONGODB_URI</code>{" "}
-                and a 24+ character{" "}
-                <code className="rounded bg-surface px-1">AUTH_SECRET</code>.
-              </li>
-              <li>
-                • Serve over HTTPS so session cookies are marked{" "}
-                <code className="rounded bg-surface px-1">Secure</code> in
-                production.
-              </li>
-              <li>
-                • Configure an email provider before relying on password reset in
-                production.
-              </li>
-              <li>
-                • Create at least two administrator accounts so access survives
-                staff changes.
-              </li>
-            </ul>
-          </section>
         </div>
 
         <aside className="space-y-4">
@@ -191,14 +138,6 @@ export default function AdminSettingsPage() {
           </section>
 
           <div className="rounded-xl border border-accent/15 bg-accent-soft/40 p-4">
-            <p className="text-[11px] font-semibold text-foreground">
-              A note on safety
-            </p>
-            <p className="mt-1 text-[10px] leading-5 text-muted">
-              Never share the contents of environment files. Database credentials
-              and the session secret are intentionally not shown in this admin
-              console.
-            </p>
             <Link
               href="/admin/reports"
               className="mt-2 inline-flex items-center gap-1 text-[10px] font-semibold text-accent hover:underline"
@@ -216,12 +155,10 @@ function ConfigRow({
   icon,
   label,
   value,
-  hint,
 }: {
   icon: React.ReactNode;
   label: string;
   value: string;
-  hint: string;
 }) {
   return (
     <div className="rounded-xl border border-border px-3 py-2.5">
@@ -229,7 +166,6 @@ function ConfigRow({
         {icon} {label}
       </dt>
       <dd className="mt-1 text-[11px] font-semibold text-foreground">{value}</dd>
-      <dd className="mt-0.5 text-[9px] leading-4 text-muted">{hint}</dd>
     </div>
   );
 }
@@ -237,11 +173,9 @@ function ConfigRow({
 function OperationLink({
   href,
   title,
-  description,
 }: {
   href: string;
   title: string;
-  description: string;
 }) {
   return (
     <Link
@@ -249,7 +183,6 @@ function OperationLink({
       className="rounded-xl border border-border px-3 py-2.5 transition-colors hover:border-accent/30 hover:bg-accent-soft/20"
     >
       <p className="text-[11px] font-semibold text-foreground">{title}</p>
-      <p className="mt-0.5 text-[9px] leading-4 text-muted">{description}</p>
     </Link>
   );
 }

@@ -61,23 +61,8 @@ export default function ForgotPasswordPage() {
         <span className="mb-5 flex size-12 items-center justify-center rounded-2xl bg-success-soft text-success">
           <CheckCircle2 className="size-6" />
         </span>
-        <h1 className="font-display text-[2.7rem] leading-none text-foreground">
-          Check your inbox.
-        </h1>
-        <p className="mt-3 text-sm leading-6 text-muted">
-          If an account exists for that email, a reset link has been prepared.
-          The link expires in one hour.
-        </p>
-
         {devToken && (
           <div className="mt-6 rounded-xl border border-accent/20 bg-accent-soft p-4">
-            <p className="text-xs font-semibold text-accent">
-              Development mode
-            </p>
-            <p className="mt-1.5 text-xs leading-5 text-muted">
-              Email delivery is not configured locally. Use this one-time reset
-              link:
-            </p>
             <Link
               href={`/reset-password?token=${devToken}`}
               className="mt-3 inline-flex items-center gap-1.5 text-sm font-semibold text-accent hover:underline"
@@ -101,18 +86,6 @@ export default function ForgotPasswordPage() {
 
   return (
     <div>
-      <div className="mb-7">
-        <p className="mb-2.5 text-[11px] font-bold uppercase tracking-[0.2em] text-accent">
-          Password reset
-        </p>
-        <h1 className="font-display text-[2.7rem] leading-none text-foreground">
-          Find your way back in.
-        </h1>
-        <p className="mt-3 text-sm leading-6 text-muted">
-          Enter your email and we will prepare a secure reset link.
-        </p>
-      </div>
-
       {serverError && (
         <div
           role="alert"
@@ -157,7 +130,6 @@ export default function ForgotPasswordPage() {
       </form>
 
       <p className="mt-6 text-center text-sm text-muted">
-        Remembered it?{" "}
         <Link href="/login" className="font-semibold text-accent hover:underline">
           Sign in
         </Link>

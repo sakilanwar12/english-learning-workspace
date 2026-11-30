@@ -135,9 +135,6 @@ export default function AdminDashboardPage() {
               {data.stats.draftContent} draft
               {data.stats.draftContent === 1 ? "" : "s"} waiting to be published
             </p>
-            <p className="mt-0.5 text-[10px] text-warning-soft-foreground/70">
-              Draft content is invisible to learners until you publish it.
-            </p>
           </div>
           <Link href="/admin/vocabulary">
             <Button size="sm" variant="outline">
@@ -154,9 +151,6 @@ export default function AdminDashboardPage() {
               <h2 className="text-sm font-semibold text-foreground">
                 New this week
               </h2>
-              <p className="mt-0.5 text-[11px] text-muted">
-                Users and learning content created in the last seven days
-              </p>
             </div>
             <Chip size="sm" variant="soft" color="accent">
               Last 7 days
@@ -223,7 +217,6 @@ export default function AdminDashboardPage() {
           <div className="flex items-center justify-between">
             <div>
               <h2 className="text-sm font-semibold text-foreground">Recent users</h2>
-              <p className="mt-0.5 text-[11px] text-muted">Newest accounts</p>
             </div>
             <Link
               href="/admin/users"
@@ -284,9 +277,6 @@ export default function AdminDashboardPage() {
               <h2 className="text-sm font-semibold text-foreground">
                 Recently updated content
               </h2>
-              <p className="mt-0.5 text-[11px] text-muted">
-                Latest changes across sets and guides
-              </p>
             </div>
             <Link
               href="/admin/grammar"
@@ -318,7 +308,7 @@ export default function AdminDashboardPage() {
                     className={`flex size-8 shrink-0 items-center justify-center rounded-lg ${
                       content.contentType === "vocabulary"
                         ? "bg-accent-soft text-accent"
-                        : "bg-[#E7F4EC] text-[#167A55] dark:bg-[#173424] dark:text-[#86efac]"
+                        : "bg-[#E7F4EC] text-[#167A55]"
                     }`}
                   >
                     {content.contentType === "vocabulary" ? (
@@ -355,9 +345,6 @@ export default function AdminDashboardPage() {
 
         <section className="surface-card rounded-2xl p-5">
           <h2 className="text-sm font-semibold text-foreground">Most saved</h2>
-          <p className="mt-0.5 text-[11px] text-muted">
-            Content learners bookmark most often
-          </p>
           <div className="mt-3 space-y-2">
             {data.topSaved.length === 0 ? (
               <p className="py-8 text-center text-[11px] text-muted">

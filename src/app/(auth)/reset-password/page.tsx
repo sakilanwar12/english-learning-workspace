@@ -66,13 +66,6 @@ export default function ResetPasswordPage() {
         <span className="mb-5 flex size-12 items-center justify-center rounded-2xl bg-success-soft text-success">
           <CheckCircle2 className="size-6" />
         </span>
-        <h1 className="font-display text-[2.7rem] leading-none text-foreground">
-          You are all set.
-        </h1>
-        <p className="mt-3 text-sm leading-6 text-muted">
-          Your password has been updated. Every previous session has been
-          signed out.
-        </p>
         <Button
           fullWidth
           size="lg"
@@ -87,20 +80,6 @@ export default function ResetPasswordPage() {
 
   return (
     <div>
-      <div className="mb-7">
-        <p className="mb-2.5 text-[11px] font-bold uppercase tracking-[0.2em] text-accent">
-          Choose a new password
-        </p>
-        <h1 className="font-display text-[2.7rem] leading-none text-foreground">
-          A fresh start.
-        </h1>
-        <p className="mt-3 text-sm leading-6 text-muted">
-          {urlToken
-            ? "Your secure reset link is loaded. Choose a new password below."
-            : "Paste the reset token from your email and choose a new password."}
-        </p>
-      </div>
-
       {serverError && (
         <div
           role="alert"

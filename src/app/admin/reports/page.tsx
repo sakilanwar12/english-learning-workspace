@@ -19,7 +19,7 @@ import {
   XAxis,
   YAxis,
 } from "recharts";
-import { Button, Chip, Spinner } from "@heroui/react";
+import { Button, Chip } from "@heroui/react";
 import {
   BarChart3,
   BookOpen,
@@ -192,10 +192,6 @@ export default function AdminReportsPage() {
           <h2 className="text-sm font-semibold text-foreground">
             Learner activity — 14 days
           </h2>
-          <p className="mt-0.5 text-[11px] text-muted">
-            Words added, grammar notes written and reviews completed across all
-            users
-          </p>
           <div className="mt-4 h-[250px] w-full">
             <ResponsiveContainer width="100%" height="100%">
               <ComposedChart data={daily}>
@@ -255,9 +251,6 @@ export default function AdminReportsPage() {
           <h2 className="text-sm font-semibold text-foreground">
             Content publishing
           </h2>
-          <p className="mt-0.5 text-[11px] text-muted">
-            Distribution of admin learning content
-          </p>
           <div className="mt-4 flex items-center justify-between rounded-xl border border-border px-3 py-2.5">
             <div>
               <p className="text-[10px] text-muted">Published</p>
@@ -306,9 +299,6 @@ export default function AdminReportsPage() {
           <h2 className="text-sm font-semibold text-foreground">
             Content by category
           </h2>
-          <p className="mt-0.5 text-[11px] text-muted">
-            Total and published pieces per category
-          </p>
           {data.contentByCategory.length === 0 ? (
             <p className="py-12 text-center text-[11px] text-muted">
               No learning content has been created yet.
@@ -426,7 +416,6 @@ export default function AdminReportsPage() {
             <h2 className="text-sm font-semibold text-foreground">
               New users
             </h2>
-            <p className="mt-0.5 text-[11px] text-muted">Last 14 days</p>
             <div className="mt-3 h-[130px]">
               <ResponsiveContainer width="100%" height="100%">
                 <AreaChart data={growth}>
@@ -460,9 +449,6 @@ export default function AdminReportsPage() {
             <h2 className="text-sm font-semibold text-foreground">
               Most bookmarked content
             </h2>
-            <p className="mt-0.5 text-[11px] text-muted">
-              What learners find most worth keeping
-            </p>
           </div>
           <BarChart3 className="size-4 text-accent" />
         </div>
@@ -499,11 +485,6 @@ export default function AdminReportsPage() {
         )}
       </section>
 
-      <p className="mt-3 flex items-center gap-1.5 text-[10px] text-muted">
-        <Spinner size="sm" className="opacity-0" />
-        Report generated {format(new Date(), "MMMM d, yyyy 'at' h:mm a")}. Metrics
-        are live database aggregations.
-      </p>
     </>
   );
 }

@@ -340,10 +340,6 @@ export default function RevisionPage() {
                 <div className="relative border-t border-border bg-surface-secondary/30 px-6 py-5 sm:px-12 sm:py-6">
                   {!revealed ? (
                     <div className="text-center">
-                      <p className="mx-auto max-w-md text-xs leading-5 text-muted">
-                        Say the meaning out loud, picture an example, then reveal
-                        the answer. Honest recall is what makes this work.
-                      </p>
                       <Button
                         className="mt-4"
                         size="lg"
@@ -483,8 +479,7 @@ function SessionComplete({
         Session complete.
       </h2>
       <p className="mx-auto mt-2 max-w-md text-xs leading-5 text-muted">
-        You reviewed {total} word{total === 1 ? "" : "s"}. The next dates have
-        been calculated from your recall ratings.
+        You reviewed {total} word{total === 1 ? "" : "s"}.
       </p>
       <div className="mt-6 grid grid-cols-2 gap-2 sm:grid-cols-4">
         {ratingMeta.map((rating) => (
@@ -532,9 +527,6 @@ function HistoryPanel({ history }: { history: ReviewHistory | null }) {
       <div className="surface-card overflow-hidden rounded-2xl">
         <div className="border-b border-border px-4 py-3">
           <h2 className="text-sm font-semibold text-foreground">Review history</h2>
-          <p className="mt-0.5 text-[11px] text-muted">
-            Your last {history.records.length} recall responses
-          </p>
         </div>
         {history.records.length === 0 ? (
           <EmptyState
@@ -564,9 +556,6 @@ function HistoryPanel({ history }: { history: ReviewHistory | null }) {
           <p className="mt-2 font-display text-[2.6rem] leading-none text-foreground">
             {history.summary.accuracy}%
           </p>
-          <p className="mt-1 text-[10px] text-muted">
-            Good + Easy responses across all reviews
-          </p>
           <div className="mt-3 h-1.5 overflow-hidden rounded-full bg-surface-secondary">
             <div
               className="h-full rounded-full bg-success"
@@ -575,16 +564,6 @@ function HistoryPanel({ history }: { history: ReviewHistory | null }) {
           </div>
           <p className="mt-2 text-[10px] text-muted">
             {history.summary.correct} of {history.summary.total} reviews
-          </p>
-        </div>
-        <div className="rounded-xl border border-accent/15 bg-accent-soft/40 p-4">
-          <p className="text-[11px] font-semibold text-foreground">
-            How scheduling works
-          </p>
-          <p className="mt-1 text-[10px] leading-5 text-muted">
-            Again resets the interval. Hard grows slowly. Good follows the
-            classic 1 → 6 → interval × ease pattern. Easy gives you a little
-            more time.
           </p>
         </div>
       </aside>

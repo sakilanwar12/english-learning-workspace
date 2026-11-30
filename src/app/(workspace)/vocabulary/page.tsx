@@ -1,27 +1,38 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useState } from "react";
-import Link from "next/link";
+import { Suspense, useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { AgGridReact, type CustomCellRendererProps } from "ag-grid-react";
+import {
+  AllCommunityModule,
+  ModuleRegistry,
+  themeQuartz,
+  type CellValueChangedEvent,
+  type ColDef,
+  type GetRowIdParams,
+  type GridApi,
+  type GridReadyEvent,
+  type SelectionChangedEvent,
+  type Theme,
+} from "ag-grid-community";
 import {
   Button,
-  Chip,
   Dropdown,
   Input,
   Spinner,
+  TextArea,
   Tooltip,
   toast,
 } from "@heroui/react";
 import {
   BookOpen,
-  ChevronLeft,
-  ChevronRight,
+  Check,
+  Columns3,
   Download,
   FileUp,
   History,
-  Pencil,
+  ListPlus,
   Plus,
   Search,
-  Sparkles,
   Trash2,
   X,
 } from "lucide-react";
@@ -35,22 +46,80 @@ import { ImportWizard } from "@/components/vocabulary/import-wizard";
 import { ImportHistory } from "@/components/vocabulary/import-history";
 import { apiFetch, apiFetchWithMeta, ApiClientError } from "@/lib/client-api";
 import { PAGE_SIZE, PARTS_OF_SPEECH } from "@/lib/constants";
-import { downloadFromUrl, formatDate } from "@/lib/utils";
+import {
+  downloadFromUrl,
+  formatDate,
+  splitCommaValues,
+  splitLines,
+} from "@/lib/utils";
 import type {
   CollectionSummary,
   PaginationMeta,
   VocabularyWord,
 } from "@/types/domain";
 
-const SORT_OPTIONS = [
-  { value: "updatedAt-desc", label: "Recently updated" },
-  { value: "createdAt-desc", label: "Recently added" },
-  { value: "word-asc", label: "Word A–Z" },
-  { value: "word-desc", label: "Word Z–A" },
-];
+ModuleRegistry.registerModules([AllCommunityModule]);
 
-export default function VocabularyPage() {
-  const [words, setWords] = useState<VocabularyWord[]>([]);
+type GridRow = {
+  _id: string;
+  word: string;
+  meaning: string;
+  pronunciation: string;
+  partOfSpeech: string;
+  synonyms: string;
+  antonyms: string;
+  examples: string;
+  personalNote: string;
+  tags: string;
+  updatedAt: string;
+  _draft?: boolean;
+};
+
+const COLUMNS = [
+  ["word", "Word"],
+  ["meaning", "Meaning"],
+  ["pronunciation", "Pronunciation"],
+  ["partOfSpeech", "Part of speech"],
+  ["synonyms", "Synonyms"],
+  ["antonyms", "Antonyms"],
+  ["examples", "Examples"],
+  ["personalNote", "Personal note"],
+  ["tags", "Tags"],
+  ["updatedAt", "Updated"],
+] as const;
+
+function toGridRow(word: VocabularyWord): GridRow {
+  return {
+    _id: word._id,
+    word: word.word,
+    meaning: word.meaning || "",
+    pronunciation: word.pronunciation || "",
+    partOfSpeech: word.partOfSpeech || "",
+    synonyms: word.synonyms.join(", "),
+    antonyms: word.antonyms.join(", "),
+    examples: word.examples.join("\n"),
+    personalNote: word.personalNote || "",
+    tags: word.tags.join(", "),
+    updatedAt: word.updatedAt,
+  };
+}
+
+function payloadFromRow(row: GridRow) {
+  return {
+    word: row.word,
+    meaning: row.meaning,
+    pronunciation: row.pronunciation,
+    partOfSpeech: row.partOfSpeech,
+    synonyms: splitCommaValues(row.synonyms),
+    antonyms: splitCommaValues(row.antonyms),
+    examples: splitLines(row.examples),
+    personalNote: row.personalNote,
+    tags: splitCommaValues(row.tags),
+  };
+}
+
+function VocabularyContent() {
+  const [rows, setRows] = useState<GridRow[]>([]);
   const [meta, setMeta] = useState<PaginationMeta>({
     total: 0,
     page: 1,
@@ -64,12 +133,11 @@ export default function VocabularyPage() {
   const [search, setSearch] = useState("");
   const [partOfSpeech, setPartOfSpeech] = useState("");
   const [collectionFilter, setCollectionFilter] = useState("");
-  const [sort, setSort] = useState("updatedAt-desc");
-  const [page, setPage] = useState(1);
   const [selected, setSelected] = useState<Set<string>>(new Set());
-
+  const [saveState, setSaveState] = useState<"saved" | "saving" | "error">("saved");
+  const [lastSaved, setLastSaved] = useState<Date | null>(null);
+  const [hiddenColumns, setHiddenColumns] = useState<Set<string>>(new Set());
   const [formOpen, setFormOpen] = useState(false);
-  const [editingId, setEditingId] = useState<string | null>(null);
   const [importOpen, setImportOpen] = useState(false);
   const [historyOpen, setHistoryOpen] = useState(false);
   const [deleteId, setDeleteId] = useState<string | null>(null);
@@ -80,11 +148,43 @@ export default function VocabularyPage() {
   const [assigning, setAssigning] = useState(false);
   const [assignCollectionId, setAssignCollectionId] = useState("");
   const [bulkError, setBulkError] = useState("");
+  const [pasteOpen, setPasteOpen] = useState(false);
+  const [pasteText, setPasteText] = useState("");
+  const [pasteError, setPasteError] = useState("");
+  const [pasting, setPasting] = useState(false);
+  const gridApiRef = useRef<GridApi<GridRow> | null>(null);
+  const timers = useRef(new Map<string, ReturnType<typeof setTimeout>>());
+
+  const gridTheme: Theme = useMemo(
+    () =>
+      themeQuartz.withParams({
+        accentColor: "#5610a5",
+        backgroundColor: "#ffffff",
+        foregroundColor: "#202027",
+        borderColor: "#e4dfea",
+        headerBackgroundColor: "#f6f2fb",
+        headerTextColor: "#71717a",
+        oddRowBackgroundColor: "#fcfbfd",
+        selectedRowBackgroundColor: "#f1e8fa",
+        fontFamily: "var(--font-manrope), ui-sans-serif, sans-serif",
+        fontSize: 12,
+        headerFontWeight: 600,
+        wrapperBorderRadius: 12,
+        cellHorizontalPadding: 12,
+      }),
+    [],
+  );
+
+  useEffect(() => {
+    const timerMap = timers.current;
+    return () => {
+      for (const timer of timerMap.values()) clearTimeout(timer);
+    };
+  }, []);
 
   useEffect(() => {
     const timer = setTimeout(() => {
       setSearch(searchInput);
-      setPage(1);
     }, 320);
     return () => clearTimeout(timer);
   }, [searchInput]);
@@ -92,21 +192,22 @@ export default function VocabularyPage() {
   const loadCollections = useCallback(async () => {
     try {
       const list = await apiFetch<CollectionSummary[]>("/api/v1/collections");
-      setCollections(list);
+      setCollections(list.filter((item) => item.collectionType !== "grammar"));
     } catch {
       setCollections([]);
     }
   }, []);
 
   const loadWords = useCallback(async () => {
+    for (const timer of timers.current.values()) clearTimeout(timer);
+    timers.current.clear();
     setLoading(true);
     setError("");
-    const [sortBy, order] = sort.split("-");
     const params = new URLSearchParams({
-      page: String(page),
-      limit: String(PAGE_SIZE),
-      sortBy,
-      order,
+      limit: "2000",
+      status: "active",
+      sortBy: "updatedAt",
+      order: "desc",
     });
     if (search) params.set("search", search);
     if (partOfSpeech) params.set("partOfSpeech", partOfSpeech);
@@ -116,9 +217,10 @@ export default function VocabularyPage() {
       const result = await apiFetchWithMeta<VocabularyWord[], PaginationMeta>(
         `/api/v1/vocabulary?${params.toString()}`,
       );
-      setWords(result.data);
+      setRows(result.data.map(toGridRow));
       setMeta(result.meta);
       setSelected(new Set());
+      setSaveState("saved");
     } catch (err) {
       setError(
         err instanceof ApiClientError
@@ -128,7 +230,7 @@ export default function VocabularyPage() {
     } finally {
       setLoading(false);
     }
-  }, [page, search, partOfSpeech, collectionFilter, sort]);
+  }, [search, partOfSpeech, collectionFilter]);
 
   useEffect(() => {
     void loadWords();
@@ -143,28 +245,117 @@ export default function VocabularyPage() {
     if (params.get("add") === "1") setFormOpen(true);
     if (params.get("import") === "1") setImportOpen(true);
     if (params.get("add") || params.get("import")) {
-      window.history.replaceState({}, "", "/vocabulary");
+      params.delete("add");
+      params.delete("import");
+      const query = params.toString();
+      window.history.replaceState(
+        {},
+        "",
+        query ? `/vocabulary?${query}` : "/vocabulary",
+      );
     }
   }, []);
 
-  const allSelected = words.length > 0 && words.every((word) => selected.has(word._id));
-  const vocabCollections = useMemo(
-    () => collections.filter((collection) => collection.collectionType !== "grammar"),
-    [collections],
+  const saveRow = useCallback(async (row: GridRow) => {
+    if (!row.word.trim()) return;
+    setSaveState("saving");
+    try {
+      if (row._draft) {
+        const created = await apiFetch<VocabularyWord>("/api/v1/vocabulary", {
+          method: "POST",
+          body: JSON.stringify(payloadFromRow(row)),
+        });
+        setRows((current) =>
+          current.map((item) =>
+            item._id === row._id ? toGridRow(created) : item,
+          ),
+        );
+        setMeta((current) => ({ ...current, total: current.total + 1 }));
+      } else {
+        const updated = await apiFetch<VocabularyWord>(
+          `/api/v1/vocabulary/${row._id}`,
+          {
+            method: "PUT",
+            body: JSON.stringify(payloadFromRow(row)),
+          },
+        );
+        setRows((current) =>
+          current.map((item) =>
+            item._id === row._id
+              ? { ...item, updatedAt: updated.updatedAt }
+              : item,
+          ),
+        );
+      }
+      setSaveState("saved");
+      setLastSaved(new Date());
+    } catch (err) {
+      setSaveState("error");
+      toast.danger("Autosave failed", {
+        description:
+          err instanceof ApiClientError
+            ? err.message
+            : "Your last cell change was not saved.",
+      });
+    }
+  }, []);
+
+  const scheduleSave = useCallback(
+    (row: GridRow) => {
+      const existing = timers.current.get(row._id);
+      if (existing) clearTimeout(existing);
+      const timer = setTimeout(() => {
+        timers.current.delete(row._id);
+        void saveRow(row);
+      }, 900);
+      timers.current.set(row._id, timer);
+    },
+    [saveRow],
   );
 
-  function toggleAll() {
-    if (allSelected) setSelected(new Set());
-    else setSelected(new Set(words.map((word) => word._id)));
-  }
+  const onCellValueChanged = useCallback(
+    (event: CellValueChangedEvent<GridRow>) => {
+      const row = event.data;
+      if (row._draft && !row.word.trim()) return;
+      scheduleSave(row);
+    },
+    [scheduleSave],
+  );
 
-  function toggleOne(id: string) {
-    setSelected((current) => {
-      const next = new Set(current);
-      if (next.has(id)) next.delete(id);
-      else next.add(id);
-      return next;
-    });
+  const addRow = useCallback(() => {
+    const draft: GridRow = {
+      _id: `draft-${Date.now()}`,
+      word: "",
+      meaning: "",
+      pronunciation: "",
+      partOfSpeech: "",
+      synonyms: "",
+      antonyms: "",
+      examples: "",
+      personalNote: "",
+      tags: "",
+      updatedAt: new Date().toISOString(),
+      _draft: true,
+    };
+    setRows((current) => [draft, ...current]);
+    setTimeout(() => {
+      gridApiRef.current?.paginationGoToFirstPage();
+      gridApiRef.current?.startEditingCell({ rowIndex: 0, colKey: "word" });
+    }, 100);
+  }, []);
+
+  const selectedIds = useMemo(
+    () => Array.from(selected).filter((id) => !id.startsWith("draft-")),
+    [selected],
+  );
+
+  function exportFile(format: "csv" | "xlsx") {
+    const params = new URLSearchParams({ format, scope: "all" });
+    if (selectedIds.length) {
+      params.set("scope", "selected");
+      params.set("ids", selectedIds.join(","));
+    }
+    downloadFromUrl(`/api/v1/vocabulary/export?${params.toString()}`);
   }
 
   async function handleDelete() {
@@ -186,18 +377,20 @@ export default function VocabularyPage() {
   }
 
   async function handleBulkDelete() {
+    if (!selectedIds.length) {
+      setRows((current) => current.filter((row) => !selected.has(row._id)));
+      setSelected(new Set());
+      setBulkDeleteOpen(false);
+      return;
+    }
     setBulkDeleting(true);
     try {
       await apiFetch("/api/v1/vocabulary/bulk", {
         method: "POST",
-        body: JSON.stringify({
-          ids: Array.from(selected),
-          action: "delete",
-        }),
+        body: JSON.stringify({ ids: selectedIds, action: "delete" }),
       });
       toast.success(`${selected.size} words deleted`);
       setBulkDeleteOpen(false);
-      setSelected(new Set());
       await loadWords();
     } catch (err) {
       toast.danger("Bulk delete failed", {
@@ -214,13 +407,17 @@ export default function VocabularyPage() {
       setBulkError("Choose a collection.");
       return;
     }
+    if (!selectedIds.length) {
+      setBulkError("Wait for new rows to save before assigning them.");
+      return;
+    }
     setAssigning(true);
     setBulkError("");
     try {
       await apiFetch("/api/v1/vocabulary/bulk", {
         method: "POST",
         body: JSON.stringify({
-          ids: Array.from(selected),
+          ids: selectedIds,
           action: "assignCollection",
           collectionId: assignCollectionId,
         }),
@@ -229,7 +426,7 @@ export default function VocabularyPage() {
       setAssignOpen(false);
       setAssignCollectionId("");
       setSelected(new Set());
-      await loadCollections();
+      gridApiRef.current?.deselectAll();
     } catch (err) {
       setBulkError(
         err instanceof ApiClientError ? err.message : "Could not assign these words.",
@@ -239,13 +436,129 @@ export default function VocabularyPage() {
     }
   }
 
-  function exportFile(format: "csv" | "xlsx") {
-    const params = new URLSearchParams({ format, scope: "all" });
-    if (selected.size) {
-      params.set("scope", "selected");
-      params.set("ids", Array.from(selected).join(","));
+  async function handlePaste() {
+    setPasteError("");
+    const lines = pasteText
+      .split("\n")
+      .map((line) => line.trim())
+      .filter(Boolean);
+    if (!lines.length) {
+      setPasteError("Paste at least one row.");
+      return;
     }
-    downloadFromUrl(`/api/v1/vocabulary/export?${params.toString()}`);
+    const words = lines.map((line) => {
+      const cells = line.split("\t");
+      return {
+        word: cells[0]?.trim() || "",
+        meaning: cells[1]?.trim() || "",
+        pronunciation: cells[2]?.trim() || "",
+        partOfSpeech: cells[3]?.trim() || "",
+        synonyms: splitCommaValues(cells[4] || ""),
+        antonyms: splitCommaValues(cells[5] || ""),
+        examples: splitLines(cells[6] || ""),
+        personalNote: cells[7]?.trim() || "",
+        tags: splitCommaValues(cells[8] || ""),
+        status: "active" as const,
+        collectionIds: [],
+      };
+    });
+    if (words.some((word) => !word.word)) {
+      setPasteError("Every row needs a word in the first column.");
+      return;
+    }
+    setPasting(true);
+    try {
+      const result = await apiFetch<{ created: number }>(
+        "/api/v1/vocabulary/bulk?mode=create",
+        { method: "POST", body: JSON.stringify({ words }) },
+      );
+      toast.success(`${result.created} rows added`);
+      setPasteOpen(false);
+      setPasteText("");
+      await loadWords();
+    } catch (err) {
+      setPasteError(
+        err instanceof ApiClientError ? err.message : "The rows could not be added.",
+      );
+    } finally {
+      setPasting(false);
+    }
+  }
+
+  const deleteRenderer = useCallback(
+    (params: CustomCellRendererProps<GridRow>) => (
+      <button
+        type="button"
+        aria-label={`Delete ${params.data?.word ?? "word"}`}
+        onClick={() => setDeleteId(params.data?._id ?? null)}
+        className="rounded-md p-1.5 text-muted transition-colors hover:text-danger"
+      >
+        <Trash2 className="size-3.5" />
+      </button>
+    ),
+    [],
+  );
+
+  const columnDefs = useMemo<ColDef<GridRow>[]>(() => {
+    const editable = (
+      field: keyof GridRow,
+      headerName: string,
+      width: number,
+    ): ColDef<GridRow> => ({
+      field,
+      headerName,
+      editable: true,
+      width,
+      minWidth: 110,
+      cellClass: "text-[12px]",
+    });
+    return [
+      editable("word", "Word", 180),
+      editable("meaning", "Meaning", 300),
+      editable("pronunciation", "Pronunciation", 170),
+      {
+        ...editable("partOfSpeech", "Part of speech", 150),
+        cellEditor: "agSelectCellEditor",
+        cellEditorParams: { values: ["", ...PARTS_OF_SPEECH] },
+      },
+      editable("synonyms", "Synonyms", 200),
+      editable("antonyms", "Antonyms", 200),
+      editable("examples", "Examples", 300),
+      editable("personalNote", "Personal note", 300),
+      editable("tags", "Tags", 180),
+      {
+        field: "updatedAt",
+        headerName: "Updated",
+        editable: false,
+        width: 130,
+        valueFormatter: (params) =>
+          params.value ? formatDate(params.value, "MMM d, HH:mm") : "—",
+        cellClass: "text-[11px] text-muted",
+      },
+      {
+        colId: "actions",
+        headerName: "",
+        width: 70,
+        sortable: false,
+        filter: false,
+        resizable: false,
+        cellRenderer: deleteRenderer,
+      },
+    ];
+  }, [deleteRenderer]);
+
+  const defaultColDef = useMemo<ColDef<GridRow>>(
+    () => ({ sortable: true, filter: true, resizable: true }),
+    [],
+  );
+
+  function toggleColumn(columnId: string) {
+    const next = new Set(hiddenColumns);
+    const currentlyHidden = next.has(columnId);
+    if (currentlyHidden) next.delete(columnId);
+    else next.add(columnId);
+    setHiddenColumns(next);
+    gridApiRef.current?.setColumnsVisible([columnId], currentlyHidden);
   }
 
   const hasFilters = Boolean(search || partOfSpeech || collectionFilter);
@@ -281,7 +594,7 @@ export default function VocabularyPage() {
         }
       />
 
-      <div className="mb-4 flex flex-col gap-3 rounded-2xl border border-border bg-surface p-3 sm:flex-row sm:items-center">
+      <div className="mb-3 flex flex-col gap-2 rounded-2xl border border-border bg-surface p-2.5 lg:flex-row lg:items-center">
         <div className="relative flex-1">
           <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted" />
           <Input
@@ -292,14 +605,11 @@ export default function VocabularyPage() {
             className="w-full pl-9"
           />
         </div>
-        <div className="grid grid-cols-2 gap-2 sm:flex">
-          <div className="min-w-0 sm:w-[150px]">
+        <div className="flex flex-wrap items-center gap-1">
+          <div className="w-[130px] min-w-0">
             <SelectField
               value={partOfSpeech || null}
-              onChange={(value) => {
-                setPartOfSpeech(value === "all" ? "" : value);
-                setPage(1);
-              }}
+              onChange={(value) => setPartOfSpeech(value === "all" ? "" : value)}
               placeholder="Part of speech"
               options={[
                 { value: "all", label: "All parts" },
@@ -307,38 +617,49 @@ export default function VocabularyPage() {
               ]}
             />
           </div>
-          <div className="min-w-0 sm:w-[154px]">
+          <div className="w-[150px] min-w-0">
             <SelectField
               value={collectionFilter || null}
-              onChange={(value) => {
-                setCollectionFilter(value === "all" ? "" : value);
-                setPage(1);
-              }}
+              onChange={(value) => setCollectionFilter(value === "all" ? "" : value)}
               placeholder="All collections"
               options={[
                 { value: "all", label: "All collections" },
-                ...vocabCollections.map((collection) => ({
+                ...collections.map((collection) => ({
                   value: collection._id,
                   label: collection.name,
                 })),
               ]}
             />
           </div>
-          <div className="col-span-2 min-w-0 sm:w-[160px]">
-            <SelectField
-              value={sort}
-              onChange={(value) => {
-                setSort(value);
-                setPage(1);
-              }}
-              options={SORT_OPTIONS}
-            />
-          </div>
-        </div>
-        <div className="flex items-center gap-1">
+          <Button size="sm" onPress={addRow}>
+            <Plus className="size-3.5" /> Add row
+          </Button>
+          <Button variant="outline" size="sm" onPress={() => setPasteOpen(true)}>
+            <ListPlus className="size-3.5" /> Paste rows
+          </Button>
           <Dropdown>
             <Button variant="outline" size="sm">
-              <Download className="size-4" /> Export
+              <Columns3 className="size-3.5" /> Columns
+            </Button>
+            <Dropdown.Popover placement="bottom right">
+              <Dropdown.Menu
+                aria-label="Toggle columns"
+                onAction={(key) => toggleColumn(String(key))}
+              >
+                {COLUMNS.map(([id, label]) => (
+                  <Dropdown.Item key={id} id={id} textValue={label}>
+                    <span className="flex w-4 items-center">
+                      {!hiddenColumns.has(id) && <Check className="size-3.5" />}
+                    </span>
+                    {label}
+                  </Dropdown.Item>
+                ))}
+              </Dropdown.Menu>
+            </Dropdown.Popover>
+          </Dropdown>
+          <Dropdown>
+            <Button variant="outline" size="sm">
+              <Download className="size-3.5" /> Export
             </Button>
             <Dropdown.Popover placement="bottom right">
               <Dropdown.Menu
@@ -346,44 +667,45 @@ export default function VocabularyPage() {
                 onAction={(key) => exportFile(key === "xlsx" ? "xlsx" : "csv")}
               >
                 <Dropdown.Item id="csv" textValue="Export CSV">
-                  Export CSV{" "}
-                  <span className="ml-auto text-[10px] text-muted">
-                    {selected.size ? "selected" : "all"}
-                  </span>
+                  CSV {selectedIds.length ? "(selected)" : "(all)"}
                 </Dropdown.Item>
                 <Dropdown.Item id="xlsx" textValue="Export Excel">
-                  Export Excel{" "}
-                  <span className="ml-auto text-[10px] text-muted">
-                    {selected.size ? "selected" : "all"}
-                  </span>
+                  Excel {selectedIds.length ? "(selected)" : "(all)"}
                 </Dropdown.Item>
               </Dropdown.Menu>
             </Dropdown.Popover>
           </Dropdown>
-          <Link
-            href="/vocabulary/spreadsheet"
-            className="hidden h-8 items-center gap-1.5 rounded-lg border border-border px-3 text-xs font-medium text-muted transition-colors hover:border-accent/30 hover:text-accent sm:inline-flex"
+          <span
+            className={`ml-auto hidden items-center gap-1.5 text-[10px] lg:flex ${
+              saveState === "error" ? "text-danger" : "text-muted"
+            }`}
           >
-            <Sparkles className="size-3.5" /> Spreadsheet
-          </Link>
+            <span
+              className={`size-1.5 rounded-full ${
+                saveState === "saving"
+                  ? "animate-pulse bg-warning"
+                  : saveState === "error"
+                    ? "bg-danger"
+                    : "bg-success"
+              }`}
+            />
+            {saveState === "saving"
+              ? "Saving..."
+              : saveState === "error"
+                ? "Save failed"
+                : lastSaved
+                  ? `Saved ${lastSaved.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}`
+                  : "Autosave on"}
+          </span>
         </div>
       </div>
 
       {error && <InlineError message={error} />}
 
-      {loading ? (
-        <div className="mt-4">
-          <ListSkeleton rows={7} />
-        </div>
-      ) : words.length === 0 ? (
+      {!loading && rows.length === 0 ? (
         <EmptyState
           icon={<BookOpen className="size-5" />}
           title={hasFilters ? "No words match these filters" : "Your vocabulary starts here"}
-          description={
-            hasFilters
-              ? "Try a different search or clear your filters."
-              : "Add a word, a phrase, or something you keep forgetting."
-          }
           action={
             hasFilters ? (
               <Button
@@ -393,272 +715,53 @@ export default function VocabularyPage() {
                   setSearch("");
                   setPartOfSpeech("");
                   setCollectionFilter("");
-                  setPage(1);
                 }}
               >
                 Clear filters
               </Button>
             ) : (
-              <Button onPress={() => setFormOpen(true)}>
-                <Plus className="size-4" /> Add your first word
+              <Button onPress={addRow}>
+                <Plus className="size-4" /> Add row
               </Button>
             )
           }
         />
       ) : (
-        <>
-          <div className="hidden overflow-hidden rounded-2xl border border-border bg-surface md:block">
-            <div className="overflow-x-auto">
-              <table className="w-full border-collapse text-left">
-                <thead>
-                  <tr className="border-b border-border bg-surface-secondary/55">
-                    <th className="w-10 px-3 py-2.5">
-                      <input
-                        type="checkbox"
-                        aria-label="Select all words"
-                        checked={allSelected}
-                        onChange={toggleAll}
-                        className="size-3.5 accent-[var(--accent)]"
-                      />
-                    </th>
-                    <th className="px-3 py-2.5 text-[10px] font-bold uppercase tracking-wider text-muted">
-                      Word
-                    </th>
-                    <th className="px-3 py-2.5 text-[10px] font-bold uppercase tracking-wider text-muted">
-                      Meaning
-                    </th>
-                    <th className="hidden px-3 py-2.5 text-[10px] font-bold uppercase tracking-wider text-muted lg:table-cell">
-                      Type
-                    </th>
-                    <th className="hidden px-3 py-2.5 text-[10px] font-bold uppercase tracking-wider text-muted xl:table-cell">
-                      Tags
-                    </th>
-                    <th className="hidden px-3 py-2.5 text-[10px] font-bold uppercase tracking-wider text-muted lg:table-cell">
-                      Updated
-                    </th>
-                    <th className="w-20 px-3 py-2.5" />
-                  </tr>
-                </thead>
-                <tbody>
-                  {words.map((word) => (
-                    <tr
-                      key={word._id}
-                      className={`border-b border-separator transition-colors last:border-0 hover:bg-surface-secondary/30 ${
-                        selected.has(word._id) ? "bg-accent-soft/25" : ""
-                      }`}
-                    >
-                      <td className="px-3 py-3">
-                        <input
-                          type="checkbox"
-                          aria-label={`Select ${word.word}`}
-                          checked={selected.has(word._id)}
-                          onChange={() => toggleOne(word._id)}
-                          className="size-3.5 accent-[var(--accent)]"
-                        />
-                      </td>
-                      <td className="max-w-[190px] px-3 py-3">
-                        <p className="truncate text-[13px] font-semibold text-foreground">
-                          {word.word}
-                        </p>
-                        {word.pronunciation && (
-                          <p className="mt-0.5 truncate text-[10px] text-muted">
-                            {word.pronunciation}
-                          </p>
-                        )}
-                      </td>
-                      <td className="max-w-[320px] px-3 py-3">
-                        <p className="truncate text-xs text-muted">
-                          {word.meaning || <span className="italic">No meaning yet</span>}
-                        </p>
-                        {word.personalNote && (
-                          <p className="mt-0.5 truncate text-[10px] text-muted/70">
-                            {word.personalNote}
-                          </p>
-                        )}
-                      </td>
-                      <td className="hidden px-3 py-3 lg:table-cell">
-                        {word.partOfSpeech ? (
-                          <Chip size="sm" variant="soft" color="accent">
-                            {word.partOfSpeech}
-                          </Chip>
-                        ) : (
-                          <span className="text-[10px] text-muted">—</span>
-                        )}
-                      </td>
-                      <td className="hidden max-w-[200px] px-3 py-3 xl:table-cell">
-                        <div className="flex flex-wrap gap-1">
-                          {word.tags.slice(0, 3).map((tag) => (
-                            <span
-                              key={tag}
-                              className="rounded-full bg-surface-secondary px-2 py-0.5 text-[9px] text-muted"
-                            >
-                              {tag}
-                            </span>
-                          ))}
-                          {word.tags.length > 3 && (
-                            <span className="text-[9px] text-muted">
-                              +{word.tags.length - 3}
-                            </span>
-                          )}
-                        </div>
-                      </td>
-                      <td className="hidden px-3 py-3 text-[10px] text-muted lg:table-cell">
-                        {formatDate(word.updatedAt, "MMM d")}
-                      </td>
-                      <td className="px-3 py-3">
-                        <div className="flex justify-end gap-0.5">
-                          <Tooltip delay={300}>
-                            <Tooltip.Trigger>
-                              <Button
-                                isIconOnly
-                                size="sm"
-                                variant="ghost"
-                                aria-label={`Edit ${word.word}`}
-                                onPress={() => {
-                                  setEditingId(word._id);
-                                  setFormOpen(true);
-                                }}
-                              >
-                                <Pencil className="size-3.5" />
-                              </Button>
-                            </Tooltip.Trigger>
-                            <Tooltip.Content>Edit</Tooltip.Content>
-                          </Tooltip>
-                          <Tooltip delay={300}>
-                            <Tooltip.Trigger>
-                              <Button
-                                isIconOnly
-                                size="sm"
-                                variant="ghost"
-                                aria-label={`Delete ${word.word}`}
-                                onPress={() => setDeleteId(word._id)}
-                                className="text-muted hover:text-danger"
-                              >
-                                <Trash2 className="size-3.5" />
-                              </Button>
-                            </Tooltip.Trigger>
-                            <Tooltip.Content>Delete</Tooltip.Content>
-                          </Tooltip>
-                        </div>
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          </div>
-
-          <div className="space-y-2 md:hidden">
-            {words.map((word) => (
-              <div
-                key={word._id}
-                className={`rounded-xl border p-3.5 transition-colors ${
-                  selected.has(word._id)
-                    ? "border-accent/30 bg-accent-soft/25"
-                    : "border-border bg-surface"
-                }`}
-              >
-                <div className="flex items-start gap-2.5">
-                  <input
-                    type="checkbox"
-                    aria-label={`Select ${word.word}`}
-                    checked={selected.has(word._id)}
-                    onChange={() => toggleOne(word._id)}
-                    className="mt-1 size-4 accent-[var(--accent)]"
-                  />
-                  <div className="min-w-0 flex-1">
-                    <div className="flex items-start justify-between gap-3">
-                      <div className="min-w-0">
-                        <p className="truncate text-sm font-semibold text-foreground">
-                          {word.word}
-                        </p>
-                        {word.pronunciation && (
-                          <p className="mt-0.5 text-[10px] text-muted">
-                            {word.pronunciation}
-                          </p>
-                        )}
-                      </div>
-                      <div className="flex shrink-0 gap-0.5">
-                        <Button
-                          isIconOnly
-                          size="sm"
-                          variant="ghost"
-                          aria-label={`Edit ${word.word}`}
-                          onPress={() => {
-                            setEditingId(word._id);
-                            setFormOpen(true);
-                          }}
-                        >
-                          <Pencil className="size-3.5" />
-                        </Button>
-                        <Button
-                          isIconOnly
-                          size="sm"
-                          variant="ghost"
-                          aria-label={`Delete ${word.word}`}
-                          className="text-muted"
-                          onPress={() => setDeleteId(word._id)}
-                        >
-                          <Trash2 className="size-3.5" />
-                        </Button>
-                      </div>
-                    </div>
-                    <p className="mt-1 text-xs leading-5 text-muted">
-                      {word.meaning || "No meaning yet"}
-                    </p>
-                    <div className="mt-2 flex flex-wrap items-center gap-1.5">
-                      {word.partOfSpeech && (
-                        <Chip size="sm" variant="soft" color="accent">
-                          {word.partOfSpeech}
-                        </Chip>
-                      )}
-                      {word.tags.slice(0, 2).map((tag) => (
-                        <span
-                          key={tag}
-                          className="rounded-full bg-surface-secondary px-2 py-0.5 text-[9px] text-muted"
-                        >
-                          {tag}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
-                </div>
+        <div className="overflow-hidden rounded-2xl border border-border bg-surface">
+          <div className="ag-theme-custom h-[min(68vh,720px)] w-full">
+            {loading ? (
+              <div className="flex h-full items-center justify-center">
+                <Spinner size="lg" />
               </div>
-            ))}
+            ) : (
+              <AgGridReact<GridRow>
+                theme={gridTheme}
+                rowData={rows}
+                columnDefs={columnDefs}
+                defaultColDef={defaultColDef}
+                getRowId={(params: GetRowIdParams<GridRow>) => params.data._id}
+                rowSelection={{ mode: "multiRow" }}
+                onSelectionChanged={(event: SelectionChangedEvent<GridRow>) => {
+                  setSelected(
+                    new Set(event.api.getSelectedRows().map((row) => row._id)),
+                  );
+                }}
+                onCellValueChanged={onCellValueChanged}
+                onGridReady={(params: GridReadyEvent<GridRow>) => {
+                  gridApiRef.current = params.api;
+                }}
+                pagination
+                paginationPageSize={50}
+                paginationPageSizeSelector={[25, 50, 100]}
+                suppressClipboardPaste={false}
+                stopEditingWhenCellsLoseFocus
+                singleClickEdit
+                animateRows={false}
+                overlayNoRowsTemplate='<span style="font-size:12px;color:#71717a">No words yet.</span>'
+              />
+            )}
           </div>
-
-          <div className="mt-4 flex items-center justify-between gap-3">
-            <p className="text-[11px] text-muted">
-              {meta.total} word{meta.total === 1 ? "" : "s"} · Page {meta.page} of{" "}
-              {Math.max(meta.pages, 1)}
-            </p>
-            <div className="flex items-center gap-1">
-              <Button
-                isIconOnly
-                size="sm"
-                variant="outline"
-                aria-label="Previous page"
-                isDisabled={page <= 1}
-                onPress={() => setPage((value) => Math.max(1, value - 1))}
-              >
-                <ChevronLeft className="size-3.5" />
-              </Button>
-              <span className="min-w-8 text-center text-[11px] font-medium">
-                {meta.page}
-              </span>
-              <Button
-                isIconOnly
-                size="sm"
-                variant="outline"
-                aria-label="Next page"
-                isDisabled={page >= meta.pages}
-                onPress={() => setPage((value) => value + 1)}
-              >
-                <ChevronRight className="size-3.5" />
-              </Button>
-            </div>
-          </div>
-        </>
+        </div>
       )}
 
       {selected.size > 0 && (
@@ -684,7 +787,10 @@ export default function VocabularyPage() {
                 size="sm"
                 variant="ghost"
                 aria-label="Clear selection"
-                onPress={() => setSelected(new Set())}
+                onPress={() => {
+                  setSelected(new Set());
+                  gridApiRef.current?.deselectAll();
+                }}
               >
                 <X className="size-3.5" />
               </Button>
@@ -695,11 +801,7 @@ export default function VocabularyPage() {
 
       <VocabularyForm
         open={formOpen}
-        onOpenChange={(open) => {
-          setFormOpen(open);
-          if (!open) setEditingId(null);
-        }}
-        wordId={editingId}
+        onOpenChange={setFormOpen}
         onSaved={loadWords}
       />
 
@@ -752,18 +854,51 @@ export default function VocabularyPage() {
             value={assignCollectionId || null}
             onChange={setAssignCollectionId}
             placeholder="Choose a collection"
-            options={vocabCollections.map((collection) => ({
+            options={collections.map((collection) => ({
               value: collection._id,
               label: collection.name,
             }))}
           />
-          {vocabCollections.length === 0 && (
-            <p className="text-xs text-muted">
-              Create a collection first from the Collections page.
-            </p>
-          )}
+        </div>
+      </ModalShell>
+
+      <ModalShell
+        open={pasteOpen}
+        onOpenChange={setPasteOpen}
+        title="Paste rows from a spreadsheet"
+        description="Copy rows from Excel or Google Sheets, then paste below. Columns use tabs: Word, Meaning, Pronunciation, Part of speech, Synonyms, Antonyms, Examples, Note, Tags."
+        size="md"
+        footer={
+          <>
+            <Button variant="tertiary" onPress={() => setPasteOpen(false)}>
+              Cancel
+            </Button>
+            <Button onPress={handlePaste} isDisabled={pasting}>
+              {pasting ? <Spinner size="sm" color="current" /> : "Add rows"}
+            </Button>
+          </>
+        }
+      >
+        <div className="space-y-3">
+          {pasteError && <InlineError message={pasteError} />}
+          <TextArea
+            aria-label="Pasted rows"
+            value={pasteText}
+            onChange={(event) => setPasteText(event.target.value)}
+            rows={9}
+            placeholder={"serendipity\tA happy accident\nresilient\tAble to recover quickly"}
+            className="font-mono text-xs"
+          />
         </div>
       </ModalShell>
     </>
+  );
+}
+
+export default function VocabularyPage() {
+  return (
+    <Suspense fallback={<ListSkeleton rows={7} />}>
+      <VocabularyContent />
+    </Suspense>
   );
 }

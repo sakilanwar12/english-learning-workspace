@@ -18,7 +18,6 @@ import {
   ArrowLeft,
   CheckCircle2,
   Clock3,
-  History,
   Save,
   Settings2,
   Trash2,
@@ -371,9 +370,6 @@ export function GrammarWorkspace({ noteId }: { noteId?: string }) {
               <h2 className="text-sm font-semibold text-foreground">
                 Personal summary
               </h2>
-              <p className="mt-0.5 text-[11px] text-muted">
-                Explain the rule as if you were teaching it to yourself.
-              </p>
               <TextArea
                 aria-label="Personal summary"
                 value={personalSummary}
@@ -388,10 +384,6 @@ export function GrammarWorkspace({ noteId }: { noteId?: string }) {
           <aside className="space-y-4">
             <div className="surface-card rounded-2xl p-4">
               <h2 className="text-sm font-semibold text-foreground">Examples</h2>
-              <p className="mt-0.5 text-[11px] leading-5 text-muted">
-                One example per line. These are separate from the rich text
-                content.
-              </p>
               <TextArea
                 aria-label="Examples"
                 value={examplesText}
@@ -406,9 +398,6 @@ export function GrammarWorkspace({ noteId }: { noteId?: string }) {
               <h2 className="text-sm font-semibold text-foreground">
                 Common mistakes
               </h2>
-              <p className="mt-0.5 text-[11px] leading-5 text-muted">
-                The errors you want to catch next time.
-              </p>
               <TextArea
                 aria-label="Common mistakes"
                 value={mistakesText}
@@ -420,16 +409,6 @@ export function GrammarWorkspace({ noteId }: { noteId?: string }) {
             </div>
 
             <div className="surface-card rounded-2xl p-4">
-              <div className="flex items-center gap-2">
-                <History className="size-4 text-accent" />
-                <p className="text-xs font-semibold text-foreground">
-                  Autosave is on
-                </p>
-              </div>
-              <p className="mt-1.5 text-[11px] leading-5 text-muted">
-                Your note is saved to MongoDB as structured editor JSON. Nothing
-                is rendered as untrusted HTML.
-              </p>
               {currentId && (
                 <Button
                   variant="danger-soft"

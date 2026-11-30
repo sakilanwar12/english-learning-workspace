@@ -144,9 +144,6 @@ export default function ProgressPage() {
                   <h2 className="text-sm font-semibold text-foreground">
                     Weekly learning activity
                   </h2>
-                  <p className="mt-0.5 text-[11px] text-muted">
-                    Words, grammar notes and reviews over the last seven days
-                  </p>
                 </div>
                 <span className="inline-flex items-center gap-1.5 rounded-full bg-accent-soft px-2.5 py-1 text-[10px] font-semibold text-accent">
                   <TrendingUp className="size-3" /> {data.weeklyActivity} actions
@@ -219,12 +216,9 @@ export default function ProgressPage() {
 
             <div className="space-y-5">
               <section className="surface-card rounded-2xl p-5">
-                <h2 className="text-sm font-semibold text-foreground">
-                  Revision accuracy
-                </h2>
-                <p className="mt-0.5 text-[11px] text-muted">
-                  Based on every recall rating you have submitted
-                </p>
+                  <h2 className="text-sm font-semibold text-foreground">
+                    Revision accuracy
+                  </h2>
                 <div className="relative mt-2 h-[150px]">
                   <ResponsiveContainer width="100%" height="100%">
                     <PieChart>
@@ -257,9 +251,6 @@ export default function ProgressPage() {
                     </span>
                   </div>
                 </div>
-                <p className="text-center text-[10px] leading-5 text-muted">
-                  Good and Easy responses are counted as successful recall.
-                </p>
               </section>
 
               <div className="grid grid-cols-2 gap-3">
@@ -290,9 +281,6 @@ export default function ProgressPage() {
               <h2 className="text-sm font-semibold text-foreground">
                 Last 30 days
               </h2>
-              <p className="mt-0.5 text-[11px] text-muted">
-                A wider view of your review rhythm
-              </p>
               <div className="mt-4 h-[190px] w-full">
                 <ResponsiveContainer width="100%" height="100%">
                   <AreaChart data={data.last30}>

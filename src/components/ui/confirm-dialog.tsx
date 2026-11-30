@@ -8,7 +8,6 @@ export function ConfirmDialog({
   open,
   onOpenChange,
   title,
-  description,
   confirmLabel = "Delete",
   onConfirm,
   loading = false,
@@ -48,12 +47,9 @@ export function ConfirmDialog({
         </>
       }
     >
-      <div className="flex gap-3">
-        <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-danger-soft text-danger">
-          <AlertTriangle className="size-5" />
-        </span>
-        <p className="text-sm leading-6 text-muted">{description}</p>
-      </div>
+      <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-danger-soft text-danger">
+        <AlertTriangle className="size-5" />
+      </span>
     </ModalShell>
   );
 }

@@ -33,7 +33,7 @@ import {
   PARTS_OF_SPEECH,
 } from "@/lib/constants";
 import { adminContentInputSchema } from "@/lib/validations/collections";
-import { formatDate, cn } from "@/lib/utils";
+import { formatDate } from "@/lib/utils";
 import type { LearningContentItem } from "@/types/domain";
 
 type ContentType = "vocabulary" | "grammar";
@@ -365,16 +365,9 @@ export function AdminContentEditor({ contentType }: { contentType: ContentType }
           {contentType === "vocabulary" ? (
             <section className="surface-card rounded-2xl p-4">
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <div>
-                  <h2 className="text-sm font-semibold text-foreground">
-                    Vocabulary items
-                  </h2>
-                  <p className="mt-0.5 text-[10px] text-muted">
-                    {rows.filter((row) => row.word.trim()).length} word
-                    {rows.filter((row) => row.word.trim()).length === 1 ? "" : "s"}{" "}
-                    · inline editing, add rows, or paste from a spreadsheet
-                  </p>
-                </div>
+                <h2 className="text-sm font-semibold text-foreground">
+                  Vocabulary items
+                </h2>
                 <div className="flex gap-1.5">
                   <Button
                     size="sm"
@@ -396,15 +389,9 @@ export function AdminContentEditor({ contentType }: { contentType: ContentType }
               {pasteOpen && (
                 <div className="mt-3 rounded-xl border border-accent/20 bg-accent-soft/30 p-3">
                   <div className="flex items-start justify-between gap-2">
-                    <div>
-                      <p className="text-[11px] font-semibold text-foreground">
-                        Paste tab-separated rows
-                      </p>
-                      <p className="mt-0.5 text-[10px] text-muted">
-                        Column order: Word · Meaning · Pronunciation · Part of
-                        speech · Synonyms · Antonyms · Examples · Tags
-                      </p>
-                    </div>
+                    <p className="text-[11px] font-semibold text-foreground">
+                      Paste tab-separated rows
+                    </p>
                     <button
                       type="button"
                       aria-label="Close paste panel"
@@ -585,20 +572,12 @@ export function AdminContentEditor({ contentType }: { contentType: ContentType }
                   </tbody>
                 </table>
               </div>
-              <p className="mt-2 text-[9px] text-muted">
-                Only the word column is required. Commas separate synonyms,
-                antonyms and tags. Each line becomes a separate example.
-              </p>
             </section>
           ) : (
             <section className="surface-card rounded-2xl p-4">
               <h2 className="text-sm font-semibold text-foreground">
                 Grammar content
               </h2>
-              <p className="mt-0.5 text-[10px] text-muted">
-                Rich text with headings, lists, tables, links and quotes. Stored as
-                structured JSON and rendered safely.
-              </p>
               <div className="mt-3">
                 <RichTextEditor
                   content={content}
@@ -607,10 +586,6 @@ export function AdminContentEditor({ contentType }: { contentType: ContentType }
                   minHeight="360px"
                 />
               </div>
-              <p className="mt-2 text-[9px] text-muted">
-                Tip: use headings for “Rule”, “Examples” and “Common mistakes” so
-                the guide is easy to scan.
-              </p>
             </section>
           )}
         </div>
@@ -630,28 +605,9 @@ export function AdminContentEditor({ contentType }: { contentType: ContentType }
                   { value: "published", label: "Published — visible in Explore" },
                 ]}
               />
-              <div
-                className={cn(
-                  "rounded-lg border px-3 py-2 text-[10px] leading-4",
-                  status === "published"
-                    ? "border-success/20 bg-success-soft text-success-soft-foreground"
-                    : "border-warning/20 bg-warning-soft text-warning-soft-foreground",
-                )}
-              >
-                {status === "published"
-                  ? "Learners can find, bookmark and copy this content."
-                  : "Only administrators can see this content right now."}
-              </div>
               <Button fullWidth onPress={save} isDisabled={saving}>
                 {saving ? <Spinner size="sm" color="current" /> : "Save content"}
               </Button>
-              {!isNew && (
-                <p className="text-center text-[9px] text-muted">
-                  {status === "published"
-                    ? "Updates are visible immediately."
-                    : "Publish when the content is ready."}
-                </p>
-              )}
             </div>
           </section>
 
@@ -685,9 +641,6 @@ export function AdminContentEditor({ contentType }: { contentType: ContentType }
                   placeholder="ielts, academic, writing"
                 />
               </TextField>
-              <p className="text-[9px] leading-4 text-muted">
-                Separate tags with commas. Tags help learners search Explore.
-              </p>
             </div>
           </section>
 

@@ -252,8 +252,7 @@ export default function GrammarPage() {
                       {note.title}
                     </h2>
                     <p className="mt-1.5 line-clamp-3 min-h-[48px] text-[11px] leading-5 text-muted">
-                      {note.personalSummary ||
-                        "Open this note to read the rule and examples."}
+                      {note.personalSummary || ""}
                     </p>
                   </Link>
 

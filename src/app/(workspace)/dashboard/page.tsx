@@ -9,18 +9,15 @@ import {
   BookOpen,
   Bookmark,
   Brain,
-  CalendarDays,
   ChevronRight,
   CirclePlus,
   Compass,
   FileText,
-  Flame,
   GraduationCap,
   Import,
   NotebookPen,
   Plus,
   Sparkles,
-  Target,
 } from "lucide-react";
 import { format } from "date-fns";
 import { PageHeader } from "@/components/ui/page-header";
@@ -30,7 +27,7 @@ import { VocabularyForm } from "@/components/vocabulary/vocabulary-form";
 import { CollectionIcon } from "@/components/collections/collection-icon";
 import { useCurrentUser } from "@/components/layout/user-context";
 import { apiFetch, ApiClientError } from "@/lib/client-api";
-import { timeAgo, truncate } from "@/lib/utils";
+import { timeAgo } from "@/lib/utils";
 import type { DashboardData } from "@/types/domain";
 
 export default function DashboardPage() {
@@ -142,9 +139,6 @@ export default function DashboardPage() {
           <div className="flex flex-col gap-3 border-b border-border px-4 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-5">
             <div>
               <h2 className="text-sm font-semibold text-foreground">Recent activity</h2>
-              <p className="mt-0.5 text-[11px] text-muted">
-                The latest additions to your workspace
-              </p>
             </div>
             <div className="inline-flex w-fit rounded-lg border border-border bg-surface-secondary/50 p-0.5">
               {[
@@ -224,7 +218,7 @@ export default function DashboardPage() {
                       href={`/grammar/${note._id}`}
                       className="flex items-center gap-3 rounded-lg px-2.5 py-3 transition-colors hover:bg-surface-secondary/50"
                     >
-                      <span className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-[#E7F4EC] text-[#167A55] dark:bg-[#173424] dark:text-[#86efac]">
+                      <span className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-[#E7F4EC] text-[#167A55]">
                         <NotebookPen className="size-4" />
                       </span>
                       <div className="min-w-0 flex-1">
@@ -264,7 +258,7 @@ export default function DashboardPage() {
                       href={`/explore/${content._id}`}
                       className="flex items-center gap-3 rounded-lg px-2.5 py-3 transition-colors hover:bg-surface-secondary/50"
                     >
-                      <span className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-[#FEF3C7] text-[#92400E] dark:bg-[#38280d] dark:text-[#fcd34d]">
+                      <span className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-[#FEF3C7] text-[#92400E]">
                         <Bookmark className="size-4" />
                       </span>
                       <div className="min-w-0 flex-1">
@@ -296,18 +290,10 @@ export default function DashboardPage() {
         </section>
 
         <div className="space-y-5">
-          <section className="relative overflow-hidden rounded-2xl bg-[#241135] p-5 text-white shadow-sm dark:bg-[#1b1028]">
+          <section className="relative overflow-hidden rounded-2xl bg-[#241135] p-5 text-white shadow-sm">
             <div className="hero-grid-lines pointer-events-none absolute inset-0 opacity-20" />
             <div className="relative">
-              <div className="flex items-start justify-between">
-                <span className="flex size-9 items-center justify-center rounded-xl bg-white/10">
-                  <Target className="size-[18px] text-[#d7c4f8]" />
-                </span>
-                <span className="rounded-full border border-white/15 bg-white/5 px-2.5 py-1 text-[9px] font-semibold uppercase tracking-[0.15em] text-[#d7c4f8]">
-                  Today&apos;s focus
-                </span>
-              </div>
-              <p className="mt-4 text-[11px] font-medium uppercase tracking-[0.14em] text-white/50">
+              <p className="text-[11px] font-medium uppercase tracking-[0.14em] text-white/50">
                 Review queue
               </p>
               <div className="mt-1 flex items-end gap-2">
@@ -318,10 +304,6 @@ export default function DashboardPage() {
                   {due === 1 ? "word due" : "words due"}
                 </span>
               </div>
-              <p className="mt-2 text-[11px] leading-5 text-white/55">
-                Your daily goal is {data.preferences.dailyReviewGoal} reviews.
-                A short session is enough to keep the streak alive.
-              </p>
               <Button
                 className="mt-4 bg-white text-[#3b1758] hover:bg-[#f0e9fa]"
                 size="sm"
@@ -367,9 +349,6 @@ export default function DashboardPage() {
                 <h2 className="text-sm font-semibold text-foreground">
                   Your collections
                 </h2>
-                <p className="mt-0.5 text-[11px] text-muted">
-                  Pick up where you left off
-                </p>
               </div>
               <Link
                 href="/collections"
@@ -402,9 +381,7 @@ export default function DashboardPage() {
                   </Link>
                 ))
               ) : (
-                <p className="py-3 text-xs text-muted">
-                  No collections yet. Create one to organize your words.
-                </p>
+                <p className="py-3 text-xs text-muted">No collections yet</p>
               )}
             </div>
           </section>
@@ -418,9 +395,6 @@ export default function DashboardPage() {
               <h2 className="flex items-center gap-1.5 text-sm font-semibold text-foreground">
                 <Sparkles className="size-4 text-accent" /> Suggested for you
               </h2>
-              <p className="mt-0.5 text-[11px] text-muted">
-                Curated vocabulary and grammar from the Explore library
-              </p>
             </div>
             <Link
               href="/explore"
@@ -453,18 +427,13 @@ export default function DashboardPage() {
                 </Link>
               ))
             ) : (
-              <p className="col-span-3 py-4 text-xs text-muted">
-                New learning content will appear here once it is published.
-              </p>
+              <p className="col-span-3 py-4 text-xs text-muted">No suggestions yet</p>
             )}
           </div>
         </section>
 
         <section className="surface-card rounded-2xl p-5">
           <h2 className="text-sm font-semibold text-foreground">Quick actions</h2>
-          <p className="mt-0.5 text-[11px] text-muted">
-            Keep the momentum with one small step
-          </p>
           <div className="mt-3 grid grid-cols-2 gap-2">
             {[
               {
@@ -509,17 +478,6 @@ export default function DashboardPage() {
                 </button>
               ),
             )}
-          </div>
-          <div className="mt-3 flex items-center gap-2 rounded-xl bg-surface-secondary/50 px-3 py-2.5">
-            <Flame className="size-4 text-warning" />
-            <div className="flex-1">
-              <p className="text-[10px] text-muted">
-                {totalWords === 0
-                  ? "Your first word starts the habit."
-                  : `${truncate(firstName, 14)}, every review counts.`}
-              </p>
-            </div>
-            <CalendarDays className="size-4 text-muted" />
           </div>
         </section>
       </div>

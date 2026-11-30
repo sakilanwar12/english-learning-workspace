@@ -150,7 +150,7 @@ export default function CollectionsPage() {
                   {collection.name}
                 </h2>
                 <p className="mt-1 line-clamp-2 min-h-[32px] text-[11px] leading-5 text-muted">
-                  {collection.description || "A private space for your learning."}
+                  {collection.description}
                 </p>
               </Link>
 

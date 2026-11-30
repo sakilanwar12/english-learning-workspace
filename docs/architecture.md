@@ -119,9 +119,9 @@ Deleting or archiving a word removes it from the active review queue; the due en
 - Server components handle auth, initial page composition, and metadata.
 - Interactive screens are client components that call the versioned API.
 - `src/lib/client-api.ts` centralizes fetch behavior, JSON envelopes, and user-facing errors.
-- HeroUI supplies buttons, inputs, modals, dropdowns, tabs, toasts, avatars, chips, and skeletons. Tailwind tokens in `globals.css` encode the brand palette and dark mode.
+- HeroUI supplies buttons, inputs, modals, dropdowns, tabs, toasts, avatars, chips, and skeletons. Tailwind tokens in `globals.css` encode the brand palette.
 - Lucide supplies icons. Recharts renders progress charts.
-- AG Grid and Tiptap are isolated to the screens that need them; the spreadsheet route is a separate lazy-loaded page.
+- AG Grid powers the editable vocabulary table; Tiptap is isolated to the grammar screens.
 - `AppShell` owns desktop sidebar, mobile drawer, bottom navigation, theme switcher, and account menu. Auth pages use their own split layout.
 
 ## Validation and errors

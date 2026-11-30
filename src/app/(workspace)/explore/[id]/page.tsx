@@ -17,8 +17,6 @@ import {
   Check,
   Copy,
   FileText,
-  Info,
-  Sparkles,
 } from "lucide-react";
 import { PageHeader } from "@/components/ui/page-header";
 import { GrammarContent } from "@/components/grammar/grammar-content";
@@ -185,19 +183,6 @@ export default function ContentDetailPage() {
         ))}
       </div>
 
-      <div className="mb-5 flex items-start gap-2.5 rounded-xl border border-accent/15 bg-accent-soft/40 px-4 py-3">
-        <Info className="mt-0.5 size-4 shrink-0 text-accent" />
-        <div>
-          <p className="text-[11px] font-semibold text-foreground">
-            Save keeps the original. Copy makes it yours.
-          </p>
-          <p className="mt-0.5 text-[10px] leading-5 text-muted">
-            Bookmarking keeps this admin-managed content in your saved library.
-            Copying creates separate personal records you can edit freely.
-          </p>
-        </div>
-      </div>
-
       {content.contentType === "vocabulary" ? (
         <div className="space-y-2">
           {content.items.length ? (
@@ -281,12 +266,6 @@ export default function ContentDetailPage() {
       )}
 
       <div className="mt-6 flex flex-col items-start justify-between gap-3 rounded-2xl border border-border bg-surface p-4 sm:flex-row sm:items-center">
-        <div className="flex items-center gap-2">
-          <Sparkles className="size-4 text-accent" />
-          <p className="text-[11px] text-muted">
-            Ready to make this part of your own learning workspace?
-          </p>
-        </div>
         <Button onPress={copyToLibrary} isDisabled={copying || copied} size="sm">
           <Copy className="size-3.5" />
           {copied ? "Copied to your library" : "Copy to my library"}
