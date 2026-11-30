@@ -282,6 +282,46 @@ body {
   background-size: 22px 22px;
 }
 
+.text-\[8px\] {
+  font-size: 10px;
+}
+.text-\[9px\] {
+  font-size: 11px;
+}
+.text-\[10px\] {
+  font-size: 12px;
+}
+.text-\[11px\] {
+  font-size: 13px;
+}
+.text-\[12px\] {
+  font-size: 14px;
+}
+.text-\[13px\] {
+  font-size: 15px;
+}
+.text-\[15px\] {
+  font-size: 16px;
+}
+.text-\[17px\] {
+  font-size: 18px;
+}
+.text-xs {
+  font-size: 14px;
+}
+.text-sm {
+  font-size: 16px;
+}
+.text-base {
+  font-size: 18px;
+}
+.text-lg {
+  font-size: 20px;
+}
+.text-xl {
+  font-size: 22px;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
