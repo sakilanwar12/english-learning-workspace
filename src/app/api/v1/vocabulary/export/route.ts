@@ -81,7 +81,7 @@ export async function GET(request: Request) {
       .lean();
 
     const workbook = new ExcelJS.Workbook();
-    workbook.creator = "Lingua";
+    workbook.creator = "QVocab";
     const sheet = workbook.addWorksheet("Vocabulary");
     sheet.columns = [
       { width: 22 },
@@ -138,7 +138,7 @@ export async function GET(request: Request) {
       format === "csv"
         ? Buffer.concat([Buffer.from("\uFEFF", "utf8"), buffer])
         : buffer;
-    const fileName = `lingua-vocabulary-${formatDate(new Date(), "yyyy-MM-dd")}.${format}`;
+    const fileName = `qvocab-vocabulary-${formatDate(new Date(), "yyyy-MM-dd")}.${format}`;
 
     return new Response(new Uint8Array(body), {
       headers: {

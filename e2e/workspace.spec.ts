@@ -1,8 +1,8 @@
 import { expect, test, type Page } from "@playwright/test";
 
-const learnerEmail = process.env.SEED_USER_EMAIL || "learner@lingua.local";
+const learnerEmail = process.env.SEED_USER_EMAIL || "learner@qvocab.local";
 const learnerPassword = process.env.SEED_USER_PASSWORD || "Learner@12345";
-const adminEmail = process.env.SEED_ADMIN_EMAIL || "admin@lingua.local";
+const adminEmail = process.env.SEED_ADMIN_EMAIL || "admin@qvocab.local";
 const adminPassword = process.env.SEED_ADMIN_PASSWORD || "Admin@12345";
 
 async function signIn(page: Page, email: string, password: string) {

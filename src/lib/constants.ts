@@ -1,4 +1,4 @@
-export const APP_NAME = process.env.NEXT_PUBLIC_APP_NAME || "Lingua";
+export const APP_NAME = process.env.NEXT_PUBLIC_APP_NAME || "QVocab";
 
 export const APP_TAGLINE = "Learn it. Save it. Organize it. Remember it.";
 

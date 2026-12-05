@@ -739,15 +739,15 @@ async function main() {
     throw new Error("Refusing to seed a production environment.");
   }
 
-  const adminEmail = (process.env.SEED_ADMIN_EMAIL || "admin@lingua.local").toLowerCase();
+  const adminEmail = (process.env.SEED_ADMIN_EMAIL || "admin@qvocab.local").toLowerCase();
   const adminPassword = process.env.SEED_ADMIN_PASSWORD || "Admin@12345";
-  const learnerEmail = (process.env.SEED_USER_EMAIL || "learner@lingua.local").toLowerCase();
+  const learnerEmail = (process.env.SEED_USER_EMAIL || "learner@qvocab.local").toLowerCase();
   const learnerPassword = process.env.SEED_USER_PASSWORD || "Learner@12345";
 
   console.log("Connecting to MongoDB...");
   await connectDB();
 
-  const admin = await ensureUser("Lingua Admin", adminEmail, adminPassword, "admin");
+  const admin = await ensureUser("QVocab Admin", adminEmail, adminPassword, "admin");
   const learner = await ensureUser("Demo Learner", learnerEmail, learnerPassword, "user");
   console.log(`Admin:   ${adminEmail}`);
   console.log(`Learner: ${learnerEmail}`);

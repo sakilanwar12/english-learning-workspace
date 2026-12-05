@@ -15,7 +15,7 @@ Set these in the hosting provider's secret manager, not in the repository:
 ```dotenv
 MONGODB_URI="mongodb+srv://user:password@cluster/english_learning_workspace?retryWrites=true&w=majority"
 AUTH_SECRET="<at-least-32-random-bytes>"
-NEXT_PUBLIC_APP_NAME="Lingua"
+NEXT_PUBLIC_APP_NAME="QVocab"
 ```
 
 Do not set `AUTH_DEV_RESET_TOKEN=true` in production. The application ignores it there, but leaving it unset avoids ambiguity. Never run `npm run seed` against production: the script explicitly refuses when `NODE_ENV=production`.

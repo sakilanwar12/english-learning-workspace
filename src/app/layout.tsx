@@ -17,9 +17,10 @@ const instrumentSerif = Instrument_Serif({
 });
 
 export const metadata: Metadata = {
+  applicationName: "QVocab",
   title: {
-    default: "Lingua — Your Personal English Workspace",
-    template: "%s · Lingua",
+    default: "QVocab — Your Personal English Workspace",
+    template: "%s · QVocab",
   },
   description:
     "Learn it. Save it. Organize it. Remember it. A private English vocabulary and grammar workspace.",

@@ -1,6 +1,6 @@
 # API reference
 
-Base path: `/api/v1`. All endpoints return JSON unless noted. Authenticated requests use the `lingua_session` HTTP-only cookie; browser clients should send `credentials: "same-origin"`.
+Base path: `/api/v1`. All endpoints return JSON unless noted. Authenticated requests use the `qvocab_session` HTTP-only cookie; browser clients should send `credentials: "same-origin"`.
 
 ## Conventions
 
@@ -159,7 +159,7 @@ Create a vocabulary word:
 curl -X POST http://localhost:3000/api/v1/vocabulary \
   -H 'Content-Type: application/json' \
   -H 'Origin: http://localhost:3000' \
-  --cookie 'lingua_session=...' \
+  --cookie 'qvocab_session=...' \
   -d '{
     "word": "serendipity",
     "meaning": "A fortunate discovery made by chance.",
@@ -174,7 +174,7 @@ Submit a review:
 curl -X POST http://localhost:3000/api/v1/revision/submit \
   -H 'Content-Type: application/json' \
   -H 'Origin: http://localhost:3000' \
-  --cookie 'lingua_session=...' \
+  --cookie 'qvocab_session=...' \
   -d '{"vocabularyWordId":"65f...","rating":"good"}'
 ```
 
@@ -184,6 +184,6 @@ Create a collection:
 curl -X POST http://localhost:3000/api/v1/collections \
   -H 'Content-Type: application/json' \
   -H 'Origin: http://localhost:3000' \
-  --cookie 'lingua_session=...' \
+  --cookie 'qvocab_session=...' \
   -d '{"name":"Interview words","icon":"Briefcase","collectionType":"vocabulary"}'
 ```

@@ -6,11 +6,11 @@ type MongooseCache = {
 };
 
 const globalCache = globalThis as typeof globalThis & {
-  _linguaMongoose?: MongooseCache;
+  _qvocabMongoose?: MongooseCache;
 };
 
 const cache: MongooseCache =
-  globalCache._linguaMongoose ?? (globalCache._linguaMongoose = {
+  globalCache._qvocabMongoose ?? (globalCache._qvocabMongoose = {
     conn: null,
     promise: null,
   });

@@ -107,12 +107,12 @@ export default function RegisterPage() {
           className="w-full"
         >
           <Label>Password</Label>
-          <div className="relative">
+          <div className="relative w-full">
             <Input
               type={showPassword ? "text" : "password"}
               placeholder="At least 8 characters"
               autoComplete="new-password"
-              className="pr-12"
+              className="w-full pr-12"
               {...register("password")}
             />
             <button

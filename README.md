@@ -1,6 +1,6 @@
-# Lingua — Personal English Learning Workspace
+# QVocab — Personal English Learning Workspace
 
-Lingua is a private English-learning workspace. It combines a personal vocabulary library, a Tiptap grammar notebook, collections, an admin-published Explore library, and an SM-2-inspired revision queue in one responsive application.
+QVocab is a private English-learning workspace. It combines a personal vocabulary library, a Tiptap grammar notebook, collections, an admin-published Explore library, and an SM-2-inspired revision queue in one responsive application.
 
 The app is built as a real CRUD product: statistics come from MongoDB, list and spreadsheet actions hit authenticated APIs, and every user-owned query is scoped by the signed-in user.
 
@@ -72,7 +72,7 @@ MONGODB_URI="mongodb://127.0.0.1:27017/english_learning_workspace"
 | `MONGODB_URI` | Yes | MongoDB connection string. |
 | `AUTH_SECRET` | Yes | Session signing secret, at least 24 characters. Use at least 32 random bytes. |
 | `AUTH_DEV_RESET_TOKEN` | No | Set `true` only in local development to expose a reset token in the forgot-password response. Ignored in production. |
-| `NEXT_PUBLIC_APP_NAME` | No | Public application name; defaults to Lingua. |
+| `NEXT_PUBLIC_APP_NAME` | No | Public application name; defaults to QVocab. |
 | `SEED_ADMIN_EMAIL` / `SEED_ADMIN_PASSWORD` | Seed only | Admin account created by `npm run seed`. |
 | `SEED_USER_EMAIL` / `SEED_USER_PASSWORD` | Seed only | Demo learner account created by `npm run seed`. |
 | `SEED_DEMO_DATA` | Seed only | `false` skips the demo learner library. |
@@ -85,8 +85,8 @@ After `npm run seed`:
 
 | Role | Email | Password |
 | --- | --- | --- |
-| Admin | `admin@lingua.local` | `Admin@12345` |
-| Learner | `learner@lingua.local` | `Learner@12345` |
+| Admin | `admin@qvocab.local` | `Admin@12345` |
+| Learner | `learner@qvocab.local` | `Learner@12345` |
 
 The seed creates two users, six published content sets, and, unless disabled, a small private learner library with reviews and collections. Change or remove these credentials anywhere other than local development.
 

@@ -2,7 +2,7 @@
 
 ## Context
 
-Lingua is a single-tenant-per-user learning workspace. Each account owns its vocabulary, grammar notes, collections, review history, and preferences. Published learning content is shared and managed by administrators. There is no public social graph, no OTP flow, and no third-party content API.
+QVocab is a single-tenant-per-user learning workspace. Each account owns its vocabulary, grammar notes, collections, review history, and preferences. Published learning content is shared and managed by administrators. There is no public social graph, no OTP flow, and no third-party content API.
 
 The design prioritizes:
 
@@ -44,7 +44,7 @@ All workspace pages require a session cookie. The workspace and admin layouts ca
 - Passwords are hashed with bcrypt at cost 12.
 - Login/register issues a JWT signed with HS256 using `AUTH_SECRET`.
 - The JWT contains `sub` (user id), `ver` (session version), and `role`.
-- The token is stored in the `lingua_session` cookie: `httpOnly`, `sameSite=lax`, `secure` in production, 7-day default lifetime, 30 days when "Keep me signed in" is selected.
+- The token is stored in the `qvocab_session` cookie: `httpOnly`, `sameSite=lax`, `secure` in production, 7-day default lifetime, 30 days when "Keep me signed in" is selected.
 - `getCurrentUser()` verifies the JWT, loads the user from MongoDB, rejects disabled users, and rejects tokens whose `ver` no longer matches the database `sessionVersion`.
 - Password changes and account deletion invalidate existing sessions by changing/deleting the version source of truth.
 - Pages redirect unauthenticated users to `/login?next=...`; admin pages redirect non-admins to `/dashboard`.

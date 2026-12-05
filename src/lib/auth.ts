@@ -10,7 +10,7 @@ import { UserModel } from "@/models/User";
 import { connectDB } from "@/lib/mongodb";
 import { AppError } from "@/lib/api";
 
-const COOKIE_NAME = "lingua_session";
+const COOKIE_NAME = "qvocab_session";
 const DEFAULT_MAX_AGE = 60 * 60 * 24 * 7;
 const REMEMBER_MAX_AGE = 60 * 60 * 24 * 30;
 

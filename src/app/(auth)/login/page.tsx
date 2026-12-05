@@ -14,7 +14,7 @@ import {
   Spinner,
   TextField,
 } from "@heroui/react";
-import { Eye, EyeOff, MoveRight } from "lucide-react";
+import { AlertCircle, Eye, EyeOff } from "lucide-react";
 import { apiFetch, ApiClientError } from "@/lib/client-api";
 import { loginSchema, type LoginInput } from "@/lib/validations/auth";
 
@@ -56,16 +56,22 @@ export default function LoginPage() {
 
   return (
     <div>
+      <h1 className="font-display text-[2.7rem] leading-[1.02] tracking-[-0.03em] text-foreground">
+        Welcome back.
+      </h1>
+      <p className="mt-2 text-sm text-muted">Sign in to continue your practice.</p>
+
       {serverError && (
         <div
           role="alert"
-          className="mb-5 rounded-xl border border-danger/20 bg-danger-soft px-4 py-3 text-sm text-danger"
+          className="mt-6 flex items-start gap-2.5 rounded-xl border border-danger/20 bg-danger-soft px-3.5 py-3 text-sm text-danger"
         >
-          {serverError}
+          <AlertCircle className="mt-0.5 size-4 shrink-0" />
+          <span>{serverError}</span>
         </div>
       )}
 
-      <form onSubmit={handleSubmit(onSubmit)} className="space-y-4" noValidate>
+      <form onSubmit={handleSubmit(onSubmit)} className="mt-8 space-y-4" noValidate>
         <TextField
           name="email"
           type="email"
@@ -73,10 +79,12 @@ export default function LoginPage() {
           validationBehavior="aria"
           className="w-full"
         >
-          <Label>Email address</Label>
+          <Label>Email</Label>
           <Input
             placeholder="you@example.com"
             autoComplete="email"
+            autoCapitalize="none"
+            spellCheck={false}
             autoFocus
             {...register("email")}
           />
@@ -89,21 +97,13 @@ export default function LoginPage() {
           validationBehavior="aria"
           className="w-full"
         >
-          <div className="flex items-center justify-between">
-            <Label>Password</Label>
-            <Link
-              href="/forgot-password"
-              className="mb-1.5 text-[11px] font-semibold text-accent hover:underline"
-            >
-              Forgot password?
-            </Link>
-          </div>
-          <div className="relative">
+          <Label>Password</Label>
+          <div className="relative w-full">
             <Input
               type={showPassword ? "text" : "password"}
               placeholder="Enter your password"
               autoComplete="current-password"
-              className="pr-12"
+              className="w-full pr-12"
               {...register("password")}
             />
             <button
@@ -124,39 +124,35 @@ export default function LoginPage() {
           )}
         </TextField>
 
-        <Checkbox
-          isSelected={remember}
-          onChange={(selected) => setValue("remember", selected)}
-          className="pt-1"
-        >
-          <Checkbox.Control>
-            <Checkbox.Indicator />
-          </Checkbox.Control>
-          <Checkbox.Content className="text-sm text-muted">
-            Keep me signed in for 30 days
-          </Checkbox.Content>
-        </Checkbox>
+        <div className="flex items-center justify-between gap-4 pt-1">
+          <Checkbox
+            isSelected={remember}
+            onChange={(selected) => setValue("remember", selected)}
+          >
+            <Checkbox.Content className="text-xs font-medium text-muted">
+              <Checkbox.Control>
+                <Checkbox.Indicator />
+              </Checkbox.Control>
+              <span>Remember me</span>
+            </Checkbox.Content>
+          </Checkbox>
+          <Link
+            href="/forgot-password"
+            className="text-[11px] font-semibold text-accent hover:underline"
+          >
+            Forgot password?
+          </Link>
+        </div>
 
-        <Button
-          type="submit"
-          fullWidth
-          size="lg"
-          className="mt-2"
-          isDisabled={isSubmitting}
-        >
-          {isSubmitting ? (
-            <Spinner size="sm" color="current" />
-          ) : (
-            <>
-              Sign in <MoveRight className="size-4" />
-            </>
-          )}
+        <Button type="submit" fullWidth size="lg" isDisabled={isSubmitting}>
+          {isSubmitting ? <Spinner size="sm" color="current" /> : "Sign in"}
         </Button>
       </form>
 
-      <p className="mt-7 text-center text-sm text-muted">
+      <p className="mt-7 text-sm text-muted">
+        New to QVocab?{" "}
         <Link href="/register" className="font-semibold text-accent hover:underline">
-          Create your workspace
+          Create an account
         </Link>
       </p>
     </div>

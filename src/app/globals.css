@@ -282,6 +282,58 @@ body {
   background-size: 22px 22px;
 }
 
+@keyframes auth-word-drop {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, -6px, 0) scale(0.92);
+  }
+  12% {
+    opacity: 1;
+  }
+  68% {
+    opacity: 1;
+    transform: translate3d(0, 148px, 0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(0, 212px, 0) scale(0.86) rotate(5deg);
+  }
+}
+
+@keyframes auth-bubble-rise {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 3px, 0) scale(0.4);
+  }
+  25% {
+    opacity: 0.9;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(2px, -18px, 0) scale(1);
+  }
+}
+
+@keyframes auth-word-drift {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -1.5px, 0);
+  }
+}
+
+@keyframes auth-word-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
 .text-\[8px\] {
   font-size: 10px;
 }
